@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Viewing Field Reports — YardQuoter Help Center</title>
+  <meta name="description" content="Find, filter, and review field reports submitted by your crew — including photos, notes, and site condition summaries."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/field-operations.html">Field Operations</a>
+      <span class="sep">›</span>
+      <span>Viewing Field Reports</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Viewing Field Reports</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Field Operations</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Overview</h2>
+<p>The Field Reports section gives managers and admins a centralized view of all on-site documentation submitted by Service Reps. You can browse reports by crew or date, open individual reports to review photos and notes, and export reports for record-keeping.</p>
+
+<h2>Accessing the Field Reports List</h2>
+<p>Click <strong>Field Reports</strong> in the left sidebar. The list view shows all reports your role has permission to view, sorted by submission date with the most recent at the top. Each row in the list displays:</p>
+<ul>
+  <li><strong>Report date</strong></li>
+  <li><strong>Customer name</strong> and address</li>
+  <li><strong>Submitted by</strong> (employee name)</li>
+  <li><strong>Job status</strong> (color-coded badge: green = Completed, yellow = In Progress, orange = Paused, red = Follow-Up Required)</li>
+  <li><strong>Photo count</strong> (e.g., "4 photos")</li>
+</ul>
+
+<h2>Filtering Reports</h2>
+<p>Use the filter bar at the top of the list to narrow results. Available filters include:</p>
+
+<h3>Filter by Crew</h3>
+<p>Click the <strong>Crew</strong> dropdown and select one or more crews. Only reports submitted by members of the selected crew(s) will appear.</p>
+
+<h3>Filter by Employee</h3>
+<p>Click the <strong>Employee</strong> dropdown to filter reports by a specific person. Useful for reviewing an individual's work output or performance.</p>
+
+<h3>Filter by Date Range</h3>
+<p>Click the <strong>Date Range</strong> picker. A calendar popover appears — select a start date, then an end date. The list will update to show only reports submitted within that window. Common presets are available: <em>Today</em>, <em>This Week</em>, <em>Last 7 Days</em>, <em>This Month</em>.</p>
+
+<h3>Filter by Status</h3>
+<p>Use the <strong>Status</strong> dropdown to show only reports with a specific job status (e.g., show only "Follow-Up Required" to identify jobs needing attention).</p>
+
+<div class='tip-box'>Tip: Combine the Crew and Status filters to quickly find all incomplete jobs for a specific team.</div>
+
+<h2>Searching Reports</h2>
+<p>The search bar at the top accepts customer names, addresses, or employee names. Results update in real time as you type.</p>
+
+<h2>Opening a Report — Detail View</h2>
+<p>Click any row in the list to open the report's detail view. The detail view is organized into sections:</p>
+
+<h3>Header Section</h3>
+<p>Displays the report date, job status badge, and the submitting employee's name with their avatar. A timestamp shows exactly when the report was submitted.</p>
+
+<h3>Job Information Panel</h3>
+<p>Shows the linked customer name (clickable — opens the customer record), the linked quote/job, and the service address.</p>
+
+<h3>Photos Gallery</h3>
+<p>All uploaded photos are displayed in a responsive grid — typically 3 columns on desktop, 2 on tablet, 1 on mobile. Click any photo to open a full-screen lightbox viewer with left/right arrow navigation between photos. Each photo in the lightbox shows its upload timestamp in the bottom corner.</p>
+<div class='tip-box'>Tip: Right-click any photo in the lightbox and select "Save Image As" to download it to your computer, or use the download icon in the top-right of the lightbox.</div>
+
+<h3>Notes Section</h3>
+<p>The full text of the Service Rep's notes appears here. If the notes are long, the first few lines are shown with a <strong>Read More</strong> link to expand.</p>
+
+<h3>Condition Report Section</h3>
+<p>The structured condition data — star ratings, toggle answers, and observed hazards — is displayed in a clean card format below the notes.</p>
+
+<h2>Admin &amp; Manager Actions</h2>
+<p>In the top-right of the detail view, Crew Managers and Company Admins have access to:</p>
+<ul>
+  <li><strong>Edit Report</strong> — Modify any field in the report.</li>
+  <li><strong>Delete Report</strong> — Permanently removes the report (requires Company Admin role).</li>
+  <li><strong>Add Comment</strong> — Leave a manager note on the report visible to the submitting rep (useful for feedback).</li>
+</ul>
+
+<div class='warning-box'>Warning: Deleting a field report is permanent and cannot be undone. Download photos before deleting if you need to preserve them.</div>
+
+<h2>Exporting Field Reports</h2>
+<p>On the main list view, click the <strong>Export</strong> button to download a CSV of the currently filtered reports. The CSV includes all text fields (date, customer, employee, status, notes) but does not include photos. For photo archives, download them individually from each report's detail view.</p>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can Service Reps view other team members' field reports?</div><div class="faq-a"><p>No. Service Reps can only view their own submitted reports. Crew Managers can view reports from members of their assigned crews, and Company Admins can view all reports company-wide.</p></div></div><div class="faq-item"><div class="faq-q">How long are field reports retained?</div><div class="faq-a"><p>Field reports are retained indefinitely while your account is active. There is no automatic deletion. If you need to purge old records, a Company Admin must delete them manually.</p></div></div><div class="faq-item"><div class="faq-q">Can I view field reports on a mobile device?</div><div class="faq-a"><p>Yes. The Field Reports section is fully responsive. The list view stacks into a single column on mobile, and the photo gallery adjusts to a single-column grid. The lightbox viewer works with touch swipe gestures.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="submitting-a-field-report.html">Submitting a Field Report</a><a href="time-entry-clock-in-out.html">Time Entry & Clock In/Out</a><a href="gps-tracking-for-crews.html">GPS Tracking for Crews</a><a href="daily-roll-call.html">Daily Roll Call</a></div></div>
+
+    <a href="../categories/field-operations.html" class="back-link">← Back to Field Operations</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

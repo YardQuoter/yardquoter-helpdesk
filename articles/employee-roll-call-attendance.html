@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Employee Roll Call & Attendance — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to conduct daily roll calls, mark employees present or absent, and track attendance records."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/team-management.html">Team Management</a>
+      <span class="sep">›</span>
+      <span>Employee Roll Call & Attendance</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Employee Roll Call & Attendance</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Team Management</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Employee Roll Call &amp; Attendance</h2>
+<p>The Roll Call feature lets Crew Managers (and Company Admins) take attendance for their crews each day. It creates a timestamped record of who was present, who was absent, and any notes — giving you a clear operational and HR record.</p>
+
+<h2>How to Conduct a Roll Call</h2>
+
+<div class='step'>
+  <strong>Step 1 — Go to Crews</strong>
+  <p>Click <strong>Crews</strong> in the sidebar. Locate the crew you want to take attendance for and click <strong>Manage</strong>.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Click "Start Roll Call"</strong>
+  <p>In the crew detail view, click the orange <strong>Start Roll Call</strong> button near the top of the members section. A roll call panel expands below, listing all current crew members with their names and status toggle switches.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Mark Each Employee</strong>
+  <p>For each crew member, toggle their status:</p>
+  <ul>
+    <li><strong style='color:#10B981;'>Present</strong> — They are on-site and ready to work (default state)</li>
+    <li><strong style='color:#EF4444;'>Absent</strong> — They did not show up</li>
+    <li><strong style='color:#F59E0B;'>Late</strong> — They arrived late (optional status)</li>
+  </ul>
+  <p>You can also add a short note for any member (e.g., "Called in sick" or "Approved vacation") by clicking the note icon next to their name.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Submit Roll Call</strong>
+  <p>Once you've marked all members, click <strong>Submit Roll Call</strong>. A confirmation screen shows a summary: <em>"Roll call for [Crew Name] — [Date]: 4 Present, 1 Absent."</em> The roll call is timestamped with the submission time.</p>
+</div>
+
+<svg width='100%' viewBox='0 0 560 160' xmlns='http://www.w3.org/2000/svg' style='max-width:560px;display:block;margin:24px auto;'>
+  <rect width='560' height='160' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <text x='280' y='28' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#111827'>Roll Call — Crew Alpha — Mon Jun 10</text>
+  <!-- Member rows -->
+  <rect x='20' y='40' width='520' height='28' rx='5' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='40' y='58' font-family='sans-serif' font-size='11' fill='#111827'>Marcus Rivera</text>
+  <rect x='360' y='45' width='70' height='18' rx='9' fill='#D1FAE5'/>
+  <text x='395' y='57' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#065F46'>Present</text>
+  <rect x='440' y='45' width='70' height='18' rx='9' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='475' y='57' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Absent</text>
+
+  <rect x='20' y='75' width='520' height='28' rx='5' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='40' y='93' font-family='sans-serif' font-size='11' fill='#111827'>Diane Okafor</text>
+  <rect x='360' y='80' width='70' height='18' rx='9' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='395' y='92' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Present</text>
+  <rect x='440' y='80' width='70' height='18' rx='9' fill='#FEE2E2'/>
+  <text x='475' y='92' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#991B1B'>Absent</text>
+
+  <rect x='20' y='110' width='520' height='28' rx='5' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='40' y='128' font-family='sans-serif' font-size='11' fill='#111827'>Tom Bradley</text>
+  <rect x='360' y='115' width='70' height='18' rx='9' fill='#D1FAE5'/>
+  <text x='395' y='127' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#065F46'>Present</text>
+  <rect x='440' y='115' width='70' height='18' rx='9' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='475' y='127' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Absent</text>
+</svg>
+
+<h2>Viewing Attendance History</h2>
+<p>To view past roll calls for a crew:</p>
+<ol>
+  <li>Open the crew from the Crews page</li>
+  <li>Click the <strong>Attendance History</strong> tab near the top of the crew detail view</li>
+  <li>A calendar view shows which days roll call was completed (green checkmark) or missed (gray dash)</li>
+  <li>Click any completed date to see the full attendance record for that day</li>
+</ol>
+
+<h2>Who Can Conduct Roll Call</h2>
+<ul>
+  <li><strong>Crew Manager</strong> — Can conduct roll call for their assigned crews only</li>
+  <li><strong>Company Admin</strong> — Can conduct roll call for any crew</li>
+</ul>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> Establish a consistent roll call time each morning. YardQuoter records the timestamp when roll call is submitted, which can be useful for operational reporting and dispute resolution.
+</div>
+
+<div class='warning-box'>
+  <strong>Missing Roll Call:</strong> If a day's roll call is not submitted, the Dashboard shows a red alert: <em>"Roll call incomplete for [Crew Name]."</em> You can submit late roll calls — the system will flag them as submitted late with a timestamp.
+</div>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I edit a roll call after submitting it?</div><div class="faq-a"><p>Yes, within the same calendar day. After submission, open the crew's Attendance History, find today's record, and click 'Edit'. After midnight, roll call records are locked and cannot be modified without Company Admin intervention.</p></div></div><div class="faq-item"><div class="faq-q">Can employees check themselves in with roll call?</div><div class="faq-a"><p>Self-check-in is not currently a feature. Roll call must be conducted by the Crew Manager or Company Admin. Employee self-check-in via the mobile app is on the product roadmap.</p></div></div><div class="faq-item"><div class="faq-q">Where can I export attendance data?</div><div class="faq-a"><p>Go to Analytics → Crew Attendance and select a date range. Click 'Export CSV' to download a spreadsheet of all roll call records for that period. This can be used for payroll reporting or HR reviews.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-add-a-new-employee.html">How to Add a New Employee</a><a href="how-to-invite-team-members.html">How to Invite Team Members</a><a href="how-to-assign-roles-to-employees.html">How to Assign Roles to Employees</a><a href="how-to-create-a-crew.html">How to Create a Crew</a></div></div>
+
+    <a href="../categories/team-management.html" class="back-link">← Back to Team Management</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How to Import Customers in Bulk — YardQuoter Help Center</title>
+  <meta name="description" content="Import hundreds of customer records at once using a CSV file upload."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/customer-management.html">Customer Management</a>
+      <span class="sep">›</span>
+      <span>How to Import Customers in Bulk</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>How to Import Customers in Bulk</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Customer Management</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>How to Import Customers in Bulk</h2>
+<p>If you have an existing list of customers from another system, spreadsheet, or CRM, you can import them all at once using a CSV file. This saves hours of manual data entry when getting started with YardQuoter.</p>
+
+<h2>Step-by-Step Instructions</h2>
+
+<div class='step'>
+  <strong>Step 1 — Open Customers &amp; Click Import</strong>
+  <p>Click <strong>Customers</strong> in the sidebar. In the top-right area of the Customers page, click the <strong>Import</strong> button (next to + Add Customer). A modal will appear with upload instructions and a template download link.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Download the CSV Template</strong>
+  <p>Click <strong>Download Template</strong> to get the official YardQuoter CSV template. Open it in Excel, Google Sheets, or any spreadsheet application. The template has the correct column headers already in place.</p>
+</div>
+
+<h2>Required CSV Columns</h2>
+<p>Your CSV must include these columns (headers must match exactly — they are case-sensitive):</p>
+<div style='overflow-x:auto;'>
+<table style='width:100%;border-collapse:collapse;font-size:13px;'>
+  <thead>
+    <tr style='background:#F3F4F6;'>
+      <th style='text-align:left;padding:8px 12px;border:1px solid #E5E7EB;'>Column Header</th>
+      <th style='padding:8px;border:1px solid #E5E7EB;'>Required?</th>
+      <th style='padding:8px;border:1px solid #E5E7EB;'>Example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style='padding:8px 12px;border:1px solid #E5E7EB;'>first_name</td><td style='text-align:center;border:1px solid #E5E7EB;'>Yes</td><td style='border:1px solid #E5E7EB;padding:8px;'>John</td></tr>
+    <tr style='background:#F9FAFB;'><td style='padding:8px 12px;border:1px solid #E5E7EB;'>last_name</td><td style='text-align:center;border:1px solid #E5E7EB;'>Yes</td><td style='border:1px solid #E5E7EB;padding:8px;'>Smith</td></tr>
+    <tr><td style='padding:8px 12px;border:1px solid #E5E7EB;'>email</td><td style='text-align:center;border:1px solid #E5E7EB;'>Recommended</td><td style='border:1px solid #E5E7EB;padding:8px;'>john@example.com</td></tr>
+    <tr style='background:#F9FAFB;'><td style='padding:8px 12px;border:1px solid #E5E7EB;'>phone</td><td style='text-align:center;border:1px solid #E5E7EB;'>Optional</td><td style='border:1px solid #E5E7EB;padding:8px;'>555-123-4567</td></tr>
+    <tr><td style='padding:8px 12px;border:1px solid #E5E7EB;'>address</td><td style='text-align:center;border:1px solid #E5E7EB;'>Recommended</td><td style='border:1px solid #E5E7EB;padding:8px;'>123 Main St</td></tr>
+    <tr style='background:#F9FAFB;'><td style='padding:8px 12px;border:1px solid #E5E7EB;'>city</td><td style='text-align:center;border:1px solid #E5E7EB;'>Recommended</td><td style='border:1px solid #E5E7EB;padding:8px;'>Austin</td></tr>
+    <tr><td style='padding:8px 12px;border:1px solid #E5E7EB;'>state</td><td style='text-align:center;border:1px solid #E5E7EB;'>Recommended</td><td style='border:1px solid #E5E7EB;padding:8px;'>TX</td></tr>
+    <tr style='background:#F9FAFB;'><td style='padding:8px 12px;border:1px solid #E5E7EB;'>zip</td><td style='text-align:center;border:1px solid #E5E7EB;'>Recommended</td><td style='border:1px solid #E5E7EB;padding:8px;'>78701</td></tr>
+    <tr><td style='padding:8px 12px;border:1px solid #E5E7EB;'>company_name</td><td style='text-align:center;border:1px solid #E5E7EB;'>Optional</td><td style='border:1px solid #E5E7EB;padding:8px;'>ABC Corp</td></tr>
+    <tr style='background:#F9FAFB;'><td style='padding:8px 12px;border:1px solid #E5E7EB;'>notes</td><td style='text-align:center;border:1px solid #E5E7EB;'>Optional</td><td style='border:1px solid #E5E7EB;padding:8px;'>Gate code 1234</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Fill in Your Customer Data</strong>
+  <p>Populate the template with your customer information. One customer per row. Do not add extra columns — only the columns listed in the template will be imported. Delete any blank rows at the end of the file before saving.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Save as CSV</strong>
+  <p>Save the file as <strong>CSV (Comma Separated Values)</strong>. In Excel: File → Save As → choose CSV. In Google Sheets: File → Download → Comma-Separated Values (.csv).</p>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Upload the File</strong>
+  <p>In the Import modal, click <strong>Choose File</strong> and select your saved CSV. A preview table will load showing the first 5 rows of your data. Verify the columns look correct, then click <strong>Import Customers</strong>.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 6 — Review Import Results</strong>
+  <p>After importing, a results summary shows: <em>"87 customers imported. 2 rows skipped (duplicate emails)."</em> Any skipped rows will show the reason (duplicate email, missing required field, etc.). Skipped rows can be fixed and re-imported.</p>
+</div>
+
+<div class='warning-box'>
+  <strong>Duplicate Prevention:</strong> If your CSV contains an email address that already exists in your Customers list, that row will be skipped. The existing customer record is not overwritten.
+</div>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Wrong column headers:</strong> Headers must match exactly (e.g., <code>first_name</code> not <code>First Name</code> or <code>firstname</code>).</li>
+  <li><strong>Extra columns in the CSV:</strong> Remove any extra columns your export may have added. They won't break the import but will be ignored.</li>
+  <li><strong>Commas in addresses:</strong> Commas in data fields can break CSV parsing. Ensure address fields with commas are wrapped in quotes (most spreadsheet apps do this automatically when you save as CSV).</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">How many customers can I import at once?</div><div class="faq-a"><p>The CSV import supports up to 5,000 rows per file. If you have more than 5,000 customers, split them into multiple CSV files and import them one at a time.</p></div></div><div class="faq-item"><div class="faq-q">Can I import customers with their existing quotes and invoices?</div><div class="faq-a"><p>No. The CSV import only creates customer records. Existing quotes, invoices, or contracts from another system cannot be imported via CSV. Only new data created within YardQuoter will be linked to customer profiles.</p></div></div><div class="faq-item"><div class="faq-q">What happens if my CSV has formatting errors?</div><div class="faq-a"><p>The import preview step will flag most formatting errors before the import runs. Common issues like mismatched columns or unparseable phone numbers are highlighted in red in the preview. Fix the errors in your CSV and re-upload.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-add-a-new-customer.html">How to Add a New Customer</a><a href="how-to-edit-customer-details.html">How to Edit Customer Details</a><a href="how-to-delete-a-customer.html">How to Delete a Customer</a><a href="searching-filtering-customers.html">Searching & Filtering Customers</a></div></div>
+
+    <a href="../categories/customer-management.html" class="back-link">← Back to Customer Management</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

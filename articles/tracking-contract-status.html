@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tracking Contract Status — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to monitor the status of all your contracts — from Draft through Sent to Signed — using the Contracts list view and individual contract detail pages."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/contracts-signatures.html">Contracts & E-Signatures</a>
+      <span class="sep">›</span>
+      <span>Tracking Contract Status</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Tracking Contract Status</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Contracts & E-Signatures</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Tracking Contract Status</h2><p>YardQuoter gives every contract a clear status so you always know where each agreement stands. Whether you're following up with a customer who hasn't signed or confirming a deal is locked in, the Contracts page makes it easy to stay on top of your entire contract pipeline.</p><h2>Contract Status Types</h2><p>Each contract moves through three possible statuses:</p><ul><li><strong>Draft</strong> (gray badge) &mdash; The contract has been created and saved but not yet sent to the customer. Only your team can see it.</li><li><strong>Sent</strong> (blue badge) &mdash; The contract has been emailed to the customer. They can access the signing page but have not yet signed.</li><li><strong>Signed</strong> (green badge) &mdash; The customer has completed their electronic signature. The contract is fully executed and locked.</li></ul><div class="tip-box"><strong>Quick Reference:</strong> Gray = Draft, Blue = Sent (awaiting signature), Green = Signed (complete).</div><h2>Using the Contracts List View</h2><div class="step"><strong>Step 1 &mdash; Go to the Contracts Page</strong><p>Click <strong>Contracts</strong> in the left sidebar. The Contracts list view displays all contracts in a table format. Columns include: Contract ID, Customer Name, Linked Quote, Status, Created Date, and Signed Date.</p></div><div class="step"><strong>Step 2 &mdash; Filter by Status</strong><p>Use the <strong>Status</strong> filter dropdown at the top of the list to show only Draft, Sent, or Signed contracts. This is useful for identifying contracts that are still waiting on a signature. Select <strong>Sent</strong> to see all contracts awaiting customer action.</p></div><div class="step"><strong>Step 3 &mdash; Search by Customer</strong><p>Use the <strong>Search</strong> bar above the table to find contracts by customer name. Type the customer's name and the list filters in real time to show matching records.</p></div><div class="step"><strong>Step 4 &mdash; Open a Contract for Details</strong><p>Click any row in the list to open the contract detail page. Here you can see the full contract preview, the current status, and &mdash; for signed contracts &mdash; the signature timestamp and customer name as signed.</p></div><h2>Understanding the Contract Detail Page</h2><p>The contract detail page provides a complete view of each contract:</p><ul><li><strong>Status Banner</strong> &mdash; Displays the current status prominently at the top with a color-coded badge</li><li><strong>Customer Info</strong> &mdash; Name, email, and address pulled from the customer record</li><li><strong>Contract Dates</strong> &mdash; Created date, sent date (if applicable), and signed date (if applicable)</li><li><strong>Signature Record</strong> &mdash; For signed contracts: customer's typed name, date/time signed, and IP address</li><li><strong>Linked Quote</strong> &mdash; Click to navigate directly to the associated quote</li><li><strong>Action Buttons</strong> &mdash; Contextual buttons based on status (Edit for Draft, Resend/Copy Link for Sent, View PDF for Signed)</li></ul><h2>Following Up on Unsigned Contracts</h2><p>To find contracts that need follow-up:</p><ol><li>Filter the Contracts list by status <strong>Sent</strong></li><li>Sort by <strong>Created Date</strong> (oldest first) to see which have been waiting the longest</li><li>Click a contract to open it, then click <strong>Resend</strong> to email the customer a reminder</li><li>Or click <strong>Copy Signature Link</strong> and share it via text message or another channel</li></ol><div class="warning-box"><strong>No Automatic Reminders:</strong> YardQuoter does not automatically send signature reminders. You must manually resend or follow up with customers who have not signed. Build a habit of checking the Sent contracts filter weekly.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Forgetting to send:</strong> Contracts in Draft status are invisible to the customer. Always confirm the status is Sent after you intend to send it.</li><li><strong>Assuming signed means paid:</strong> A signed contract confirms agreement to terms but does not process a payment. Create an invoice separately after the contract is signed.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I filter contracts by date range?</div><div class="faq-a"><p>Currently, you can filter by status and search by customer name. Date-range filtering is not available in the list view, but the Created Date column can be sorted to help you find contracts within a time period.</p></div></div><div class="faq-item"><div class="faq-q">Is there a way to export contracts?</div><div class="faq-a"><p>Signed contracts have a View PDF option on the detail page, which you can download or print. Bulk export of all contracts is not currently supported.</p></div></div><div class="faq-item"><div class="faq-q">What happens if a customer tries to open the signing link after they've already signed?</div><div class="faq-a"><p>The signing page shows a confirmation message that the contract is already signed, along with the timestamp of when it was signed. They cannot sign again.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-contract.html">How to Create a Contract</a><a href="sending-contract-for-signature.html">Sending a Contract for Signature</a><a href="how-customers-sign-contracts.html">How Customers Sign Contracts</a><a href="editing-contracts.html">Editing Contracts</a></div></div>
+
+    <a href="../categories/contracts-signatures.html" class="back-link">← Back to Contracts & E-Signatures</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

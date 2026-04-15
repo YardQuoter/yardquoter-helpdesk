@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Designing Mailer Cards — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to design a direct mail card in YardQuoter — adding your branding, service messaging, imagery, and a QR code that links to a personalized landing page."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/lead-generation-marketing.html">Lead Generation & Marketing</a>
+      <span class="sep">›</span>
+      <span>Designing Mailer Cards</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Designing Mailer Cards</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Lead Generation & Marketing</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Designing Mailer Cards</h2><p>Mailer Cards in YardQuoter let you design professional direct mail pieces to reach potential customers in your service area. Each card can feature your company branding, a compelling offer, and a unique QR code that drives recipients to a personalized landing page where they can request a quote.</p><div class="tip-box"><strong>Role Requirement:</strong> Designing and creating mailer cards requires Company Admin or Sales Rep access.</div><h2>Step-by-Step Instructions</h2><div class="step"><strong>Step 1 &mdash; Navigate to Mailer Cards</strong><p>In the left sidebar, click <strong>Mailer Cards</strong> under the Marketing section. The Mailer Cards library page opens, showing all existing card designs with thumbnails. If this is your first card, you will see an empty state with a prompt to create one.</p></div><div class="step"><strong>Step 2 &mdash; Click New Mailer Card</strong><p>Click <strong>+ New Mailer Card</strong> in the top-right corner. The card design form opens.</p></div><div class="step"><strong>Step 3 &mdash; Enter a Card Name</strong><p>Give the card a name for internal reference in the <strong>Card Name</strong> field (e.g., Spring Lawn Care Offer 2025 or Pest Control &mdash; Residential). This name is only visible to your team &mdash; not the recipient.</p></div><div class="step"><strong>Step 4 &mdash; Select the Card Size/Format</strong><p>Choose the card format from available options (e.g., Postcard 4x6, Postcard 6x9, or EDDM format if available). The selected format determines the canvas dimensions shown in the designer.</p></div><div class="step"><strong>Step 5 &mdash; Add a Headline</strong><p>In the <strong>Headline</strong> field, enter the main attention-grabbing text for the card. This is the first thing recipients read. Examples: Get a Free Lawn Quote Today, Pest-Free Guarantee &mdash; Call Now, or Summer Special: 20% Off First Service.</p></div><div class="step"><strong>Step 6 &mdash; Add Body Copy</strong><p>Enter supporting text in the <strong>Body</strong> field. This is where you describe your services, highlight your credentials, or include a specific offer. Keep it concise &mdash; mailer cards have limited space. Aim for 2-4 short sentences or a bullet list of key benefits.</p></div><div class="step"><strong>Step 7 &mdash; Upload Your Logo and Images</strong><p>Click the <strong>Upload Logo</strong> and <strong>Upload Image</strong> options to add your company logo and any background or feature images. Accepted formats are JPG, PNG, and SVG. High-resolution images (at least 300 DPI) are recommended for print quality. If you have already added your logo in Company Settings, it may populate automatically.</p></div><div class="step"><strong>Step 8 &mdash; Select Brand Colors</strong><p>Set the card's color scheme using the <strong>Primary Color</strong> and <strong>Accent Color</strong> pickers. These should match your company's brand colors. The colors apply to headline text, buttons, and decorative elements on the card.</p></div><div class="step"><strong>Step 9 &mdash; Enable QR Code</strong><p>Toggle the <strong>Include QR Code</strong> option on. A QR code placeholder appears on the card preview. This QR code will be dynamically generated per campaign and linked to a personalized landing page. See the article <em>Using QR Codes on Direct Mail</em> for more on how QR codes work.</p></div><div class="step"><strong>Step 10 &mdash; Preview and Save</strong><p>A live card preview updates as you make changes, showing approximately how the finished card will look. Review the preview for layout, readability, and branding consistency. When satisfied, click <strong>Save Card Design</strong>. The card is added to your Mailer Cards library and can be used in campaigns.</p></div><div class="tip-box"><strong>Design Tips:</strong> Keep text minimal &mdash; less is more on a postcard. Make your phone number or QR code the most prominent call to action. Include your company name and service area so recipients immediately know who is reaching out and whether you serve their area.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Low-resolution images:</strong> Images that look fine on screen may print blurry. Always use images at 300 DPI or higher.</li><li><strong>Too much text:</strong> Overcrowded postcards have poor response rates. One headline, one offer, one call to action.</li><li><strong>Missing contact information:</strong> Always include at least one contact method (QR code, phone, or website) so recipients know how to respond.</li><li><strong>Not previewing before saving:</strong> The live preview shows how the card will look. Always review it before saving, especially after uploading images.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I edit a card design after saving it?</div><div class="faq-a"><p>Yes. Open the card from the Mailer Cards library and click Edit to modify any element. Changes take effect for any future campaigns using the card, but do not affect cards already sent in completed campaigns.</p></div></div><div class="faq-item"><div class="faq-q">Can I design both sides of a postcard?</div><div class="faq-a"><p>The card design tool focuses on the front (message side) of the card. The back (address side) is standardized by the mailing process and includes the recipient's address and postage area.</p></div></div><div class="faq-item"><div class="faq-q">Do I need to use a QR code on my mailer card?</div><div class="faq-a"><p>No, the QR code is optional. However, it is highly recommended as it allows you to track how many recipients engage with your card and makes it easy for prospects to request a quote instantly.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="understanding-the-lead-pipeline.html">Understanding the Lead Pipeline</a><a href="how-to-add-track-leads.html">How to Add & Track Leads</a><a href="converting-leads-to-customers.html">Converting Leads to Customers</a><a href="creating-a-mailer-campaign.html">Creating a Mailer Campaign</a></div></div>
+
+    <a href="../categories/lead-generation-marketing.html" class="back-link">← Back to Lead Generation & Marketing</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

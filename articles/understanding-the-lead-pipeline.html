@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Understanding the Lead Pipeline — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how YardQuoter's lead pipeline works — the four lead statuses (New, Contacted, Qualified, Converted), how to read the pipeline view, and how to use it to manage prospects."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/lead-generation-marketing.html">Lead Generation & Marketing</a>
+      <span class="sep">›</span>
+      <span>Understanding the Lead Pipeline</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Understanding the Lead Pipeline</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Lead Generation & Marketing</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Understanding the Lead Pipeline</h2><p>The Lead Pipeline in YardQuoter gives your sales team a visual, organized way to track every potential customer from first contact through to conversion. Each lead moves through a defined set of statuses that reflect where the prospect is in the buying process.</p><h2>The Four Lead Statuses</h2><h3>New</h3><p>A <strong>New</strong> lead is a prospect that has just entered your pipeline &mdash; typically from a direct mail campaign, QR code scan, referral, or manual entry by a sales rep. No contact has been made yet. New leads are highlighted in your pipeline to prompt immediate follow-up action.</p><h3>Contacted</h3><p>A <strong>Contacted</strong> lead is one where your team has made at least one outreach attempt &mdash; a phone call, email, or visit. The prospect is aware of your company but has not yet committed or been assessed for fit. Leads in this stage need continued nurturing.</p><h3>Qualified</h3><p>A <strong>Qualified</strong> lead has been assessed and confirmed as a good candidate for your services. They have expressed interest, have a need that matches what you offer, and are within your service area. Qualified leads are ready for a quote or site visit.</p><h3>Converted</h3><p>A <strong>Converted</strong> lead has become a customer. When you mark a lead as converted, YardQuoter automatically creates a customer record for them so you can begin creating quotes and sending contracts. See <em>Converting Leads to Customers</em> for the full workflow.</p><div class="tip-box"><strong>Pipeline as a Health Check:</strong> Look at your pipeline regularly to spot bottlenecks. Too many leads stuck in Contacted may indicate a follow-up problem. Too many in New may indicate campaigns are generating leads faster than your team can respond.</div><h2>The Pipeline View</h2><p>Navigate to <strong>Leads</strong> in the left sidebar to access the lead pipeline. The Leads page offers two display modes:</p><ul><li><strong>Pipeline View (Kanban)</strong> &mdash; Leads are displayed as cards in four columns, one per status. Cards show the lead name, source, and date added. Drag cards between columns to update their status.</li><li><strong>List View</strong> &mdash; Leads are shown in a table with columns for Name, Email, Source, Status, Industry, and Date Added. Use this view for sorting and searching.</li></ul><h2>Reading Lead Cards in Pipeline View</h2><p>Each lead card in the pipeline view shows:</p><ul><li><strong>Lead Name</strong> &mdash; the prospect's name</li><li><strong>Source</strong> &mdash; where the lead came from (e.g., Direct Mail, Website, Referral)</li><li><strong>Industry</strong> &mdash; the service category (e.g., Landscaping, Roofing)</li><li><strong>Days in Stage</strong> &mdash; how many days the lead has been in the current status, shown in small text below the name</li><li><strong>Urgency Indicator</strong> &mdash; leads that have been in the same stage for too long may show a yellow or red indicator prompting follow-up</li></ul><h2>Moving Leads Through the Pipeline</h2><ol><li><strong>Drag and drop</strong> a lead card from one column to another in the Kanban view to update its status</li><li>Or <strong>open the lead</strong> and change the status field in the lead detail form</li><li>Each status change is logged with a timestamp in the lead's activity history</li></ol><div class="warning-box"><strong>Converted Leads Cannot Be Moved Back:</strong> Once a lead is marked as Converted, it cannot be reverted to an earlier status. Conversion creates a customer record &mdash; a permanent action.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Leaving leads in New too long:</strong> New leads that aren't contacted quickly go cold. Aim to contact all new leads within 24-48 hours.</li><li><strong>Skipping the Qualified stage:</strong> Jumping from Contacted to Converted without qualifying leads wastes time on prospects who aren't a good fit.</li><li><strong>Not using the pipeline view:</strong> The Kanban board gives you an instant visual of where your sales effort is concentrated. Use it during team meetings to prioritize action.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I add custom pipeline stages beyond the four defaults?</div><div class="faq-a"><p>The four pipeline stages (New, Contacted, Qualified, Converted) are fixed in the current version. Custom stages are not available at this time.</p></div></div><div class="faq-item"><div class="faq-q">Can I see a count of how many leads are in each stage?</div><div class="faq-a"><p>Yes. The pipeline view shows a count of leads in each column at the top of each stage column, giving you a quick overview of how many prospects are at each stage.</p></div></div><div class="faq-item"><div class="faq-q">Who can see and manage leads?</div><div class="faq-a"><p>Sales Reps and Company Admins can see and manage leads. Service Reps and Crew Managers do not have access to the Leads section.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-add-track-leads.html">How to Add & Track Leads</a><a href="converting-leads-to-customers.html">Converting Leads to Customers</a><a href="designing-mailer-cards.html">Designing Mailer Cards</a><a href="creating-a-mailer-campaign.html">Creating a Mailer Campaign</a></div></div>
+
+    <a href="../categories/lead-generation-marketing.html" class="back-link">← Back to Lead Generation & Marketing</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

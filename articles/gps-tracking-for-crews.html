@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GPS Tracking for Crews — YardQuoter Help Center</title>
+  <meta name="description" content="Understand how YardQuoter logs crew locations throughout the workday, how to view GPS history, and how employee privacy is handled."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/field-operations.html">Field Operations</a>
+      <span class="sep">›</span>
+      <span>GPS Tracking for Crews</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>GPS Tracking for Crews</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Field Operations</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Overview</h2>
+<p>YardQuoter's GPS tracking feature logs the location of crew members during active work sessions. This helps Crew Managers and Company Admins verify that crews are on-site, monitor route adherence, and quickly resolve scheduling questions. Location data is captured only during active sessions and is never recorded outside of working hours.</p>
+
+<h2>How Location Is Captured</h2>
+<p>GPS logging begins automatically when a Service Rep <strong>clocks in</strong> using the time entry timer and stops when they <strong>clock out</strong>. The app uses the device's native GPS (browser geolocation API on web, native GPS on mobile). Location is logged approximately every 2–5 minutes during an active session — not continuously — to preserve device battery life.</p>
+<div class='tip-box'>Tip: For accurate GPS logging, Service Reps should enable location permissions for YardQuoter in their browser or device settings. A notification will appear prompting for permission on first use.</div>
+
+<h2>Privacy Note</h2>
+<p>Location data is only collected during clocked-in periods. When a rep clocks out, GPS logging stops immediately. Employees who are not actively clocked in are never tracked. YardQuoter does not share location data with any third parties. All GPS logs are stored within your company's account and are accessible only to Crew Managers and Company Admins.</p>
+<div class='warning-box'>Important: Inform your employees that GPS location is logged while they are clocked in. Transparency about tracking practices is both legally required in many regions and best practice for maintaining team trust.</div>
+
+<h2>Navigating to GPS Logs</h2>
+<p>GPS tracking data is accessible in two places:</p>
+<ul>
+  <li><strong>Field Reports page</strong> — Each field report includes a small map thumbnail showing the location where the report was submitted.</li>
+  <li><strong>GPS Logs page</strong> — Accessible from the sidebar under <em>Field Operations &gt; GPS Logs</em>. This is the primary view for reviewing location history.</li>
+</ul>
+
+<h2>Viewing the GPS Logs Page</h2>
+<p>The GPS Logs page has two panels:</p>
+
+<h3>Left Panel — Log List</h3>
+<p>A filterable list of GPS sessions, each representing a single clocked-in session for one employee. Each row shows:</p>
+<ul>
+  <li>Employee name and avatar</li>
+  <li>Session date and duration</li>
+  <li>Customer / job associated with that session</li>
+  <li>Number of location points captured</li>
+</ul>
+<p>Use the <strong>Crew</strong> and <strong>Date Range</strong> filters at the top to narrow results.</p>
+
+<h3>Right Panel — Map View</h3>
+<p>Clicking a session in the left panel loads an interactive satellite map on the right. The map shows:</p>
+<ul>
+  <li>A <strong>start marker</strong> (green pin) at the clock-in location</li>
+  <li>A <strong>path line</strong> connecting logged location points in chronological order</li>
+  <li>An <strong>end marker</strong> (red pin) at the clock-out location</li>
+  <li>Intermediate points as small circular dots — clicking a dot shows the exact timestamp for that location ping</li>
+</ul>
+<p>Use the map's zoom controls or scroll to zoom in/out. Toggle between satellite and road map views using the layer control in the top-right corner of the map.</p>
+
+<h2>Viewing Current (Live) Crew Locations</h2>
+<p>The GPS Logs page includes a <strong>Live View</strong> toggle in the top-right. When enabled, the map switches to show the most recent GPS ping for each currently clocked-in crew member in real time. Each rep appears as a labeled pin on the map. The map refreshes every 60 seconds while Live View is active.</p>
+<div class='tip-box'>Tip: Use Live View during busy workdays to quickly see which crews are on-site and which may be delayed or off-route.</div>
+
+<h2>Common Questions</h2>
+<ul>
+  <li><strong>What if a rep doesn't have GPS enabled?</strong> — Their session will have no location points. The log entry will still exist (from the time entry), but no map path will be shown.</li>
+  <li><strong>What if GPS signal is weak?</strong> — The system captures the best available location. In areas with poor signal, points may be inaccurate or missing from the path.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can employees see their own GPS logs?</div><div class="faq-a"><p>No. GPS logs are visible only to Crew Managers and Company Admins. Service Reps cannot view their own location history through the app.</p></div></div><div class="faq-item"><div class="faq-q">Is GPS tracking mandatory, or can employees opt out?</div><div class="faq-a"><p>GPS tracking requires the device's location permission to be granted. Employees can deny the location permission at the browser or OS level, which will prevent location logging. However, they can still clock in and out — the time entry is recorded, but no GPS path is captured.</p></div></div><div class="faq-item"><div class="faq-q">How long is GPS location data retained?</div><div class="faq-a"><p>GPS logs are retained for 12 months from the date of capture, after which they are automatically deleted. Time entries are retained indefinitely regardless of GPS data retention.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="submitting-a-field-report.html">Submitting a Field Report</a><a href="viewing-field-reports.html">Viewing Field Reports</a><a href="time-entry-clock-in-out.html">Time Entry & Clock In/Out</a><a href="daily-roll-call.html">Daily Roll Call</a></div></div>
+
+    <a href="../categories/field-operations.html" class="back-link">← Back to Field Operations</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

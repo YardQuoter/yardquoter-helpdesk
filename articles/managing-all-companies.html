@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Managing All Companies — YardQuoter Help Center</title>
+  <meta name="description" content="Platform Admins can view, search, and manage every company registered on the YardQuoter platform from the Admin Panel's Companies tab."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/platform-admin.html">Platform Admin</a>
+      <span class="sep">›</span>
+      <span>Managing All Companies</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Managing All Companies</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Platform Admin</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Overview</h2>
+<p>The Admin Panel is the exclusive control center for Platform Admins — the highest permission level in YardQuoter. It provides visibility into every company that has registered on the platform, their subscription status, activity level, and account details. This article covers the Companies tab specifically.</p>
+<div class='warning-box'>Access Restricted: The Admin Panel is only visible to users with the Platform Admin role. If you are a Company Admin trying to manage your own company's settings, see the Company Settings article instead.</div>
+
+<h2>Accessing the Admin Panel</h2>
+<p>In the left sidebar, look for the <strong>Admin Panel</strong> section at the very bottom of the navigation, typically separated by a divider line. Click <strong>Admin Panel</strong> to open it. The panel has its own tab navigation at the top: <em>Dashboard</em>, <em>Companies</em>, <em>Users</em>.</p>
+<p>Click the <strong>Companies</strong> tab to open the companies list.</p>
+
+<h2>The Companies List View</h2>
+<p>The companies list displays all registered companies on the platform in a sortable table. Each row shows:</p>
+<ul>
+  <li><strong>Company Name</strong> — The registered business name, clickable to open the company detail view.</li>
+  <li><strong>Company ID</strong> — A unique internal identifier.</li>
+  <li><strong>Plan</strong> — The subscription tier the company is on (e.g., Starter, Pro, Enterprise).</li>
+  <li><strong>Status</strong> — A badge: <span style='color:#10B981'>Active</span>, <span style='color:#EF4444'>Suspended</span>, or <span style='color:#F59E0B'>Pending</span>.</li>
+  <li><strong>Company Admin</strong> — The name and email of the primary admin for this company.</li>
+  <li><strong>Users</strong> — Total number of user accounts within this company.</li>
+  <li><strong>Quotes Generated</strong> — Lifetime count of quotes created by this company.</li>
+  <li><strong>Joined Date</strong> — When the company completed onboarding.</li>
+</ul>
+
+<h2>Searching &amp; Filtering Companies</h2>
+
+<h3>Search Bar</h3>
+<p>The search bar at the top accepts company name, company ID, or admin email. Results filter in real time as you type.</p>
+
+<h3>Filters</h3>
+<ul>
+  <li><strong>Status</strong> — Filter by Active, Suspended, or Pending.</li>
+  <li><strong>Plan</strong> — Filter by subscription tier.</li>
+  <li><strong>Date Joined</strong> — Filter by registration date range.</li>
+  <li><strong>Industry</strong> — Filter by the primary industry the company serves.</li>
+</ul>
+
+<h3>Sorting</h3>
+<p>Click any column header to sort the table by that column. Click again to reverse the sort order. A sort indicator (up/down arrow) appears on the active column.</p>
+
+<h2>Company Detail View</h2>
+<p>Click any company name in the list to open its detail view. The detail view is organized into panels:</p>
+
+<h3>Company Info Panel</h3>
+<p>Shows the company's name, logo, address, phone, website, primary industry, and subscription plan. Platform Admins can edit any of these fields by clicking <strong>Edit Company Info</strong>.</p>
+
+<h3>Users Panel</h3>
+<p>A list of all users belonging to this company, their roles, and their last login date. Click any user to jump to their user detail in the Users tab.</p>
+
+<h3>Activity Panel</h3>
+<p>A summary of recent activity: quotes created in the last 30 days, invoices sent, contracts signed, and field reports submitted. This gives a quick read on how actively the company is using the platform.</p>
+
+<h3>Billing Panel</h3>
+<p>Shows the company's current plan, billing cycle, next renewal date, and payment method on file (last 4 digits only). Platform Admins can upgrade/downgrade plans or manually extend trial periods from this panel.</p>
+
+<h2>Exporting Company Data</h2>
+<p>On the Companies list view, click <strong>Export</strong> to download a CSV of all companies matching the current filter. The CSV includes all table columns.</p>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can a Platform Admin log in as a specific company to troubleshoot their account?</div><div class="faq-a"><p>Yes. In a company's detail view, there is an "Impersonate" button that allows a Platform Admin to temporarily access the platform as that company's admin. All actions taken while impersonating are logged with a note that they were performed by a Platform Admin.</p></div></div><div class="faq-item"><div class="faq-q">What does a "Pending" company status mean?</div><div class="faq-a"><p>Pending means the company registered but has not yet completed the onboarding flow or has not been approved if your platform requires manual approval. Pending companies cannot access most features until approved.</p></div></div><div class="faq-item"><div class="faq-q">Can a Platform Admin change a company's subscription plan?</div><div class="faq-a"><p>Yes. From the company's Billing Panel in the detail view, a Platform Admin can change the plan, apply discounts, or extend trial periods. Any plan changes take effect immediately.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="approving-suspending-companies.html">Approving/Suspending Companies</a><a href="managing-all-platform-users.html">Managing All Platform Users</a><a href="admin-dashboard-analytics.html">Admin Dashboard & Analytics</a><a href="admin-dashboard-and-analytics.html">Admin Dashboard & Analytics</a></div></div>
+
+    <a href="../categories/platform-admin.html" class="back-link">← Back to Platform Admin</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

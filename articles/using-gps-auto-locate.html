@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Using GPS Auto-Locate for Properties — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to use the GPS button in the Quote Builder to automatically locate and center the satellite map on a customer's property."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>Using GPS Auto-Locate for Properties</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Using GPS Auto-Locate for Properties</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Using GPS Auto-Locate for Properties</h2>
+<p>The GPS auto-locate feature in YardQuoter's Quote Builder centers the satellite map on a property address with a single click. Instead of manually panning and searching a map, GPS auto-locate uses either the customer's saved address or your device's current GPS position to jump directly to the right location.</p>
+
+<h2>How GPS Auto-Locate Works</h2>
+<p>When you enter Step 2 (Measure Property) of the Quote Builder, you'll see a satellite map. In the top-right corner of the map, there's a circular button with a location crosshair icon. This is the GPS Auto-Locate button.</p>
+
+<svg width='100%' viewBox='0 0 560 200' xmlns='http://www.w3.org/2000/svg' style='max-width:560px;display:block;margin:24px auto;'>
+  <!-- Map background -->
+  <rect width='560' height='200' rx='10' fill='#A7F3D0'/>
+  <rect x='0' y='0' width='560' height='200' rx='10' fill='#86EFAC' opacity='0.4'/>
+  <!-- Grid lines for map texture -->
+  <line x1='0' y1='50' x2='560' y2='50' stroke='#6EE7B7' stroke-width='0.5'/>
+  <line x1='0' y1='100' x2='560' y2='100' stroke='#6EE7B7' stroke-width='0.5'/>
+  <line x1='0' y1='150' x2='560' y2='150' stroke='#6EE7B7' stroke-width='0.5'/>
+  <line x1='140' y1='0' x2='140' y2='200' stroke='#6EE7B7' stroke-width='0.5'/>
+  <line x1='280' y1='0' x2='280' y2='200' stroke='#6EE7B7' stroke-width='0.5'/>
+  <line x1='420' y1='0' x2='420' y2='200' stroke='#6EE7B7' stroke-width='0.5'/>
+  <!-- GPS button -->
+  <circle cx='520' cy='30' r='20' fill='white' stroke='#E5E7EB' stroke-width='2'/>
+  <circle cx='520' cy='30' r='8' fill='none' stroke='#10B981' stroke-width='2'/>
+  <line x1='520' y1='16' x2='520' y2='20' stroke='#10B981' stroke-width='2'/>
+  <line x1='520' y1='40' x2='520' y2='44' stroke='#10B981' stroke-width='2'/>
+  <line x1='506' y1='30' x2='510' y2='30' stroke='#10B981' stroke-width='2'/>
+  <line x1='530' y1='30' x2='534' y2='30' stroke='#10B981' stroke-width='2'/>
+  <circle cx='520' cy='30' r='3' fill='#10B981'/>
+  <!-- Property pin -->
+  <circle cx='280' cy='100' r='12' fill='#10B981'/>
+  <text x='280' y='105' text-anchor='middle' font-family='sans-serif' font-size='14' fill='white'>📍</text>
+  <!-- Pulse ring -->
+  <circle cx='280' cy='100' r='22' fill='none' stroke='#10B981' stroke-width='2' opacity='0.4'/>
+  <circle cx='280' cy='100' r='32' fill='none' stroke='#10B981' stroke-width='1' opacity='0.2'/>
+  <!-- Label -->
+  <rect x='195' y='120' width='170' height='24' rx='4' fill='white' opacity='0.9'/>
+  <text x='280' y='136' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#111827'>📍 123 Oak Lane, Austin TX</text>
+  <!-- Label for button -->
+  <rect x='410' y='55' width='130' height='24' rx='4' fill='white' opacity='0.9'/>
+  <text x='475' y='71' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#111827'>GPS Auto-Locate button</text>
+  <line x1='518' y1='50' x2='518' y2='55' stroke='#6B7280' stroke-width='1'/>
+</svg>
+
+<h2>Two Modes of Auto-Locate</h2>
+
+<h3>Mode 1: Customer Address Locate (Default)</h3>
+<p>If the customer selected in Step 1 has a saved property address, clicking the GPS button will center the satellite map on that address. This is the most commonly used mode. The map zooms to the property level (approximately 50–100 ft altitude equivalent in satellite view) and places a pin at the address.</p>
+
+<h3>Mode 2: Device GPS Locate</h3>
+<p>If you are physically at the property (e.g., a sales rep visiting the customer's home), clicking and holding the GPS button for 2 seconds activates <strong>Device GPS mode</strong>. A browser permission prompt will appear:</p>
+<p><em>"app.yardquoter.com wants to know your location. Allow or Block?"</em></p>
+<p>Click <strong>Allow</strong>. The map will center on your current device location using your browser's geolocation API. This is precise to within a few meters on a phone with GPS enabled.</p>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> Device GPS mode works best on a smartphone or tablet at the job site. On a desktop computer, browser geolocation uses IP address estimation, which may only be accurate to within a few miles.
+</div>
+
+<h2>What Happens After Auto-Locate</h2>
+<p>Once the map centers on the property:</p>
+<ol>
+  <li>The satellite imagery loads at the street/property level</li>
+  <li>A green location pin marks the auto-located point</li>
+  <li>The measurement toolbar (polygon, polyline, or other tools based on your service type) becomes active</li>
+  <li>You can begin drawing measurements immediately</li>
+</ol>
+
+<h2>Troubleshooting GPS Issues</h2>
+<ul>
+  <li><strong>Map didn't center on the right address:</strong> The customer may have an incorrect or missing address. Go back to Step 1 or edit the customer's address, then return to Step 2.</li>
+  <li><strong>Browser blocked location access:</strong> If you blocked location permissions, open your browser settings, find yardquoter.com, and change the location permission to "Allow". Then reload and try again.</li>
+  <li><strong>Device GPS is inaccurate:</strong> Make sure location services are enabled on your phone, and that you have a clear view of the sky for better GPS signal. Alternatively, use the customer address mode instead.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Does YardQuoter store my GPS location?</div><div class="faq-a"><p>YardQuoter uses your device location only to center the map in the Quote Builder. Your location data is not stored, logged, or used for any other purpose. Location access is only requested when you choose to use the GPS button.</p></div></div><div class="faq-item"><div class="faq-q">What if the satellite imagery is outdated and doesn't show the current property?</div><div class="faq-a"><p>YardQuoter uses third-party satellite imagery which is updated periodically. For very new construction or recent major changes, the imagery may be 6-24 months old. In this case, you can still draw measurement polygons manually based on your knowledge of the property.</p></div></div><div class="faq-item"><div class="faq-q">Can I use GPS auto-locate on a desktop computer?</div><div class="faq-a"><p>Yes, but accuracy varies. Desktop computers use IP-based location estimation, which may only be accurate to within a few miles. For reliable GPS auto-locate, use a smartphone or tablet with GPS hardware at the job site, or use the customer's saved address mode instead.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a><a href="measuring-fence-perimeter.html">Measuring Fence Perimeter (Linear Feet)</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

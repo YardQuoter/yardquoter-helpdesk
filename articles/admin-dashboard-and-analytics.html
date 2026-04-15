@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard & Analytics — YardQuoter Help Center</title>
+  <meta name="description" content="The Admin Dashboard gives Platform Admins a real-time, platform-wide view of key metrics — total companies, users, quotes generated, and revenue activity."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/platform-admin.html">Platform Admin</a>
+      <span class="sep">›</span>
+      <span>Admin Dashboard & Analytics</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Admin Dashboard & Analytics</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Platform Admin</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Overview</h2>
+<p>The Admin Dashboard is the first tab visible when a Platform Admin opens the Admin Panel. It provides a high-level snapshot of the entire YardQuoter platform's health and activity — aggregating data across all companies and users. Unlike the individual company Analytics page (which shows data for one company), the Admin Dashboard shows platform-wide totals.</p>
+
+<h2>Accessing the Admin Dashboard</h2>
+<p>Click <strong>Admin Panel</strong> in the left sidebar. The Dashboard tab is selected by default. If you are on another tab, click <strong>Dashboard</strong> to return.</p>
+
+<h2>Key Metric Cards</h2>
+<p>At the top of the Admin Dashboard, a row of large KPI (Key Performance Indicator) cards displays platform totals. Each card shows the current value and a trend indicator (green arrow up or red arrow down) compared to the previous 30 days.</p>
+
+<h3>Total Companies</h3>
+<p>The count of all registered companies on the platform, subdivided by status in a small breakdown: Active / Pending / Suspended. Clicking the card navigates to the Companies tab pre-filtered to all companies.</p>
+
+<h3>Total Users</h3>
+<p>The total number of individual user accounts across all companies. A breakdown shows the count by role: Company Admins / Crew Managers / Sales Reps / Service Reps.</p>
+
+<h3>Total Quotes Generated</h3>
+<p>Lifetime cumulative count of all quotes created across all companies. A secondary stat shows quotes generated in the current calendar month.</p>
+
+<h3>Total Revenue Tracked</h3>
+<p>The sum of all payments marked as received in the Payments module across all companies. This reflects payments recorded in YardQuoter — it is not payment processor revenue (unless integrated). A monthly view shows the current month's total.</p>
+
+<h3>Active Sessions</h3>
+<p>The number of users currently logged in and actively using the platform (refreshed every 60 seconds).</p>
+
+<h2>Charts &amp; Graphs</h2>
+
+<h3>New Companies Over Time</h3>
+<p>A line chart showing the number of new company registrations per week or month (toggle the time granularity with the selector above the chart). Hovering over any data point shows the exact date and count. This chart helps identify growth trends and the impact of marketing campaigns.</p>
+
+<h3>Quotes Generated Per Day</h3>
+<p>A bar chart showing daily quote creation volume across the platform. Spikes may correspond to seasonal demand or promotion events. Use the date range selector to view any historical period.</p>
+
+<h3>Revenue Over Time</h3>
+<p>A line chart of total platform-wide recorded payments over time (weekly or monthly view). Toggle between cumulative total and per-period view using the chart controls.</p>
+
+<h3>Top Companies by Activity</h3>
+<p>A ranked table showing the top 10 companies by selected metric: Quotes Generated, Revenue Recorded, or Field Reports Submitted. Change the metric using the dropdown above the table. Click any company name to jump to their detail view.</p>
+
+<h3>User Growth</h3>
+<p>A stacked area chart breaking down new user signups over time by role. This shows which types of users (Sales Reps vs. Service Reps vs. etc.) are growing fastest.</p>
+
+<h2>Date Range &amp; Filtering</h2>
+<p>The Admin Dashboard has a global date range selector in the top-right corner. Changing the date range updates all charts and some metric cards simultaneously. Available presets: Last 7 Days, Last 30 Days, Last 90 Days, This Year, All Time.</p>
+
+<h2>Exporting Admin Analytics</h2>
+<p>Click the <strong>Export Report</strong> button to generate a PDF summary of the current dashboard view (current date range, all KPI values, and chart snapshots). This is useful for executive reporting or investor updates.</p>
+<div class='tip-box'>Tip: Schedule a monthly review of the Admin Dashboard to track platform growth trends, identify companies that have gone inactive, and spot anomalies in quote or revenue data.</div>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Is the revenue figure on the Admin Dashboard the actual money collected, or just invoiced amounts?</div><div class="faq-a"><p>The Total Revenue Tracked figure reflects payments that have been manually marked as received in YardQuoter's Payments module. It is not automatically pulled from a payment processor. If your companies use external payment systems and don't record payments in YardQuoter, this number may underrepresent actual revenue.</p></div></div><div class="faq-item"><div class="faq-q">Can Platform Admins see which specific quotes or invoices make up the revenue total?</div><div class="faq-a"><p>The Admin Dashboard shows aggregate totals only. To see individual transaction details, navigate to a specific company's detail view and review their Billing Panel, or use the Companies tab to filter and export company-level data.</p></div></div><div class="faq-item"><div class="faq-q">How often does the dashboard data refresh?</div><div class="faq-a"><p>KPI cards update in near-real-time (within a few minutes of activity occurring). Charts update hourly. The Active Sessions counter refreshes every 60 seconds. You can also manually refresh the entire dashboard by clicking the refresh icon in the top-right.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="managing-all-companies.html">Managing All Companies</a><a href="approving-suspending-companies.html">Approving/Suspending Companies</a><a href="managing-all-platform-users.html">Managing All Platform Users</a><a href="admin-dashboard-analytics.html">Admin Dashboard & Analytics</a></div></div>
+
+    <a href="../categories/platform-admin.html" class="back-link">← Back to Platform Admin</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

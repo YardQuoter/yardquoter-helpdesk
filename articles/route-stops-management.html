@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Route Stops Management — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to manage individual stops on a route — including reordering, removing stops, and adding notes to specific stops for your crew."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/route-planning.html">Route Planning</a>
+      <span class="sep">›</span>
+      <span>Route Stops Management</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Route Stops Management</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Route Planning</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Route Stops Management</h2><p>After building a route, you will often need to fine-tune the stops &mdash; removing a stop if a customer cancels, reordering for a better driving sequence, or adding notes to help the crew at a specific location. YardQuoter provides all these tools directly on the route detail page.</p><h2>Accessing Stop Management</h2><p>All stop management actions are available on the route detail page:</p><ol><li>Navigate to <strong>Route Planner</strong> in the sidebar</li><li>Click the route you want to manage</li><li>The Stops list is displayed on the route detail page, showing all stops in order</li></ol><h2>Reordering Stops</h2><p>Each stop row has a drag handle (grid of dots) on the left. To reorder:</p><ol><li>Click and hold the drag handle on the stop you want to move</li><li>Drag it up or down to the new position</li><li>Release to drop &mdash; stop numbers update automatically</li><li>Click <strong>Save Order</strong> if prompted</li></ol><div class="tip-box"><strong>Reorder Before Dispatch:</strong> Always finalize the stop order before the crew begins their route. Changing the order mid-day can confuse the crew if they have already started navigating.</div><h2>Removing a Stop</h2><div class="step"><strong>Step 1 &mdash; Find the Stop to Remove</strong><p>In the Stops list, locate the stop you want to remove. Hover over or click the stop row to reveal the action options.</p></div><div class="step"><strong>Step 2 &mdash; Click the Remove Icon</strong><p>Click the <strong>Remove</strong> button or trash can icon on the stop row. A confirmation prompt may appear asking you to confirm the removal.</p></div><div class="step"><strong>Step 3 &mdash; Confirm Removal</strong><p>Confirm the removal. The stop is removed from the route and the remaining stops renumber automatically (e.g., if Stop 3 is removed, the old Stop 4 becomes the new Stop 3).</p></div><div class="warning-box"><strong>Customer Record Not Affected:</strong> Removing a stop from a route does not delete the customer record or affect any other data. It only removes the stop from this specific route.</div><h2>Adding Notes to a Stop</h2><p>Notes on stops are visible to crew members and are essential for passing along important location-specific information:</p><div class="step"><strong>Step 1 &mdash; Expand the Stop</strong><p>Click on the stop row to expand it. An expanded view shows the customer's full address and a <strong>Notes</strong> text field.</p></div><div class="step"><strong>Step 2 &mdash; Enter the Note</strong><p>Type your note in the text field. Examples of useful stop notes:</p><ul><li>Gate code: 4892 &mdash; use back entrance</li><li>Customer has large dog in yard &mdash; call ahead</li><li>Bring extra fertilizer &mdash; double application requested</li><li>Mow at 3.5 inch height per customer preference</li></ul></div><div class="step"><strong>Step 3 &mdash; Save the Note</strong><p>Click <strong>Save Note</strong> or the checkmark icon. The note is saved and will appear on the crew's stop card on their device. A note indicator icon appears on the stop row in the management view to show that a note is attached.</p></div><h2>Marking Stops as Complete</h2><p>Stops are marked complete by the crew from their device as they finish each location. From the management view, you can see stop completion status:</p><ul><li><strong>Pending</strong> (gray) &mdash; stop has not been started</li><li><strong>In Progress</strong> (blue) &mdash; crew has arrived</li><li><strong>Complete</strong> (green) &mdash; crew has marked the stop done</li></ul><h2>Common Mistakes to Avoid</h2><ul><li><strong>Removing a stop without notifying the customer:</strong> If you remove a customer from a route because their service is cancelled, communicate the cancellation to them directly &mdash; YardQuoter does not notify customers when stops are removed.</li><li><strong>Forgetting stop notes:</strong> Verbal instructions passed between managers and crews can be forgotten. Always put critical stop information in the Notes field where it's always visible to the crew.</li><li><strong>Editing stops for a route already in progress:</strong> Changes made to stops while a crew is executing the route may not refresh on their device immediately. Communicate any critical changes by phone.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can crew members add their own notes to stops from the field?</div><div class="faq-a"><p>This depends on your crew settings. In some configurations, crew members can add completion notes when marking a stop done. Contact your Company Admin for details on crew permissions.</p></div></div><div class="faq-item"><div class="faq-q">Can I bulk-remove all stops from a route at once?</div><div class="faq-a"><p>There is no bulk-remove option for stops. Each stop must be removed individually. If you want to start a route from scratch, it may be faster to delete the route and create a new one.</p></div></div><div class="faq-item"><div class="faq-q">Are stop notes visible to the customer?</div><div class="faq-a"><p>No. Stop notes are internal — they are only visible to your crew and management team in YardQuoter. Customers never see stop notes.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-route.html">How to Create a Route</a><a href="how-to-add-stops-to-route.html">How to Add Stops to a Route</a><a href="optimizing-route-order.html">Optimizing Route Order</a><a href="assigning-routes-to-crews.html">Assigning Routes to Crews</a></div></div>
+
+    <a href="../categories/route-planning.html" class="back-link">← Back to Route Planning</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

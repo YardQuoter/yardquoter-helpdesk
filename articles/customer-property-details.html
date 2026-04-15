@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Property Details — YardQuoter Help Center</title>
+  <meta name="description" content="Understand how property address and details link to quotes, measurements, and the Quote Builder map."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/customer-management.html">Customer Management</a>
+      <span class="sep">›</span>
+      <span>Customer Property Details</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Customer Property Details</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Customer Management</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Customer Property Details</h2>
+<p>Every customer in YardQuoter can have a service property address on file. This address is the foundation of the Quote Builder's GPS and satellite measurement system — when you start a quote for a customer, YardQuoter uses their address to center the satellite map, saving you time locating the correct property.</p>
+
+<h2>What is a Customer Property?</h2>
+<p>A customer's <strong>property</strong> is the physical location where you will be performing the service. This is typically:</p>
+<ul>
+  <li>Their home address (for residential customers)</li>
+  <li>A commercial property address (for business clients)</li>
+  <li>A rental or investment property they own</li>
+</ul>
+
+<h2>How Property Addresses Are Used</h2>
+<ul>
+  <li><strong>Quote Builder Map:</strong> When you select a customer in the Quote Builder, the satellite map automatically centers on their property address</li>
+  <li><strong>GPS Auto-Locate:</strong> The GPS button in the Quote Builder targets the address on file when you click it</li>
+  <li><strong>Invoices &amp; Contracts:</strong> The property address appears as the "Service Location" on formal documents</li>
+  <li><strong>Route Planning:</strong> Customer addresses are used as route stop locations</li>
+</ul>
+
+<h2>Viewing a Customer's Property Details</h2>
+
+<div class='step'>
+  <strong>Step 1 — Open Customer Profile</strong>
+  <p>Click <strong>Customers</strong> in the sidebar → click a customer's name to open their profile.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Find the Property Section</strong>
+  <p>On the profile page, scroll to the <strong>Property</strong> section. You'll see the service address displayed, and below it a miniature embedded map showing a satellite preview of the property. If no address is on file, this section shows <em>"No address saved — add one to enable GPS quoting."</em></p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Add or Edit the Address</strong>
+  <p>Click <strong>Edit Address</strong> to update the property address. The address autocomplete will suggest matching addresses as you type. Select the correct one to auto-fill all address sub-fields.</p>
+</div>
+
+<h2>Multiple Properties per Customer</h2>
+<p>Some customers may own multiple properties (e.g., a homeowner who also has a vacation home). YardQuoter supports multiple property addresses per customer:</p>
+<ol>
+  <li>On the customer profile, scroll to the Properties section</li>
+  <li>Click <strong>+ Add Property</strong></li>
+  <li>Enter the address and a property label (e.g., "Main Home", "Lake House", "Rental - Oak Ave")</li>
+  <li>Click <strong>Save Property</strong></li>
+</ol>
+<p>When creating a quote for a customer with multiple properties, you'll be prompted to select which property address to use for the measurement.</p>
+
+<svg width='100%' viewBox='0 0 560 140' xmlns='http://www.w3.org/2000/svg' style='max-width:560px;display:block;margin:24px auto;'>
+  <rect width='560' height='140' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <rect x='20' y='20' width='220' height='100' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='130' y='40' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#111827'>John Smith</text>
+  <text x='130' y='57' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#6B7280'>📧 john@example.com</text>
+  <text x='130' y='72' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#6B7280'>📱 (555) 123-4567</text>
+  <text x='130' y='88' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#6B7280'>📍 123 Oak Lane, Austin TX</text>
+  <rect x='30' y='96' width='60' height='16' rx='4' fill='#10B981'/>
+  <text x='60' y='107' text-anchor='middle' font-family='sans-serif' font-size='9' fill='white'>New Quote</text>
+  <!-- Arrow -->
+  <line x1='250' y1='70' x2='290' y2='70' stroke='#10B981' stroke-width='2'/>
+  <polygon points='285,65 295,70 285,75' fill='#10B981'/>
+  <!-- Map mockup -->
+  <rect x='300' y='20' width='240' height='100' rx='8' fill='#DCFCE7' stroke='#10B981' stroke-width='1.5'/>
+  <rect x='300' y='20' width='240' height='100' rx='8' fill='#A7F3D0' opacity='0.5'/>
+  <text x='420' y='55' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#065F46'>Satellite view auto-</text>
+  <text x='420' y='70' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#065F46'>centered on 123 Oak Ln</text>
+  <text x='420' y='90' text-anchor='middle' font-family='sans-serif' font-size='20' fill='#10B981'>📍</text>
+</svg>
+
+<h2>Property Details &amp; Measurements</h2>
+<p>After creating a quote for a customer's property, the measured square footage and any drawn polygons are saved to that quote. The next time you create a quote for the same customer and property, you can optionally load the previous measurement as a starting point — saving time re-drawing the same property boundaries.</p>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> For properties with complex boundaries (large commercial lots, unusual shapes), create a thorough initial measurement. Load it as a template for future quotes on the same property — especially useful for recurring services like annual landscaping contracts.
+</div>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">What if the customer's address doesn't show up correctly on the satellite map?</div><div class="faq-a"><p>This usually happens with rural addresses, new construction, or private roads not yet indexed by the map provider. Use the GPS auto-locate button as an alternative, or manually pan and zoom the map to the correct location and draw your measurement from there.</p></div></div><div class="faq-item"><div class="faq-q">Can a customer have a billing address different from their service address?</div><div class="faq-a"><p>Yes. The customer's primary address is their service (property) address. A separate billing address field is available on the invoice creation screen if needed, so the document can be addressed to a different location.</p></div></div><div class="faq-item"><div class="faq-q">Are past property measurements saved and reusable?</div><div class="faq-a"><p>Yes. All measurement data from previous quotes is stored. When creating a new quote for the same customer and address, you can click 'Load Previous Measurement' to import the polygon data from their last quote as a starting point.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-add-a-new-customer.html">How to Add a New Customer</a><a href="how-to-import-customers-bulk.html">How to Import Customers in Bulk</a><a href="how-to-edit-customer-details.html">How to Edit Customer Details</a><a href="how-to-delete-a-customer.html">How to Delete a Customer</a></div></div>
+
+    <a href="../categories/customer-management.html" class="back-link">← Back to Customer Management</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

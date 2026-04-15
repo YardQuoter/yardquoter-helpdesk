@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How the Quote Builder Works (3-Step Process) — YardQuoter Help Center</title>
+  <meta name="description" content="Understand the complete Quote Builder workflow: Configure, Measure, and Review — from selecting a customer to sending a professional quote."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>How the Quote Builder Works (3-Step Process)</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>How the Quote Builder Works (3-Step Process)</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>How the Quote Builder Works</h2>
+<p>YardQuoter's Quote Builder is a guided <strong>3-step workflow</strong> that takes you from selecting a customer to sending a professional, branded quote — all without leaving the app. Each step builds on the last, and you can always go back to a previous step to make adjustments.</p>
+
+<svg width='100%' viewBox='0 0 640 130' xmlns='http://www.w3.org/2000/svg' style='max-width:640px;display:block;margin:24px auto;'>
+  <rect width='640' height='130' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- Step 1 bubble -->
+  <circle cx='140' cy='55' r='30' fill='#10B981'/>
+  <text x='140' y='50' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='white'>Step 1</text>
+  <text x='140' y='64' text-anchor='middle' font-family='sans-serif' font-size='9' fill='white'>Configure</text>
+  <text x='140' y='98' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>Customer</text>
+  <text x='140' y='112' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>+ Industry</text>
+  <!-- Connector 1-2 -->
+  <line x1='172' y1='55' x2='286' y2='55' stroke='#10B981' stroke-width='2.5'/>
+  <polygon points='283,50 293,55 283,60' fill='#10B981'/>
+  <!-- Step 2 bubble -->
+  <circle cx='320' cy='55' r='30' fill='#6366F1'/>
+  <text x='320' y='50' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='white'>Step 2</text>
+  <text x='320' y='64' text-anchor='middle' font-family='sans-serif' font-size='9' fill='white'>Measure</text>
+  <text x='320' y='98' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>GPS + Satellite</text>
+  <text x='320' y='112' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>Drawing Tools</text>
+  <!-- Connector 2-3 -->
+  <line x1='352' y1='55' x2='466' y2='55' stroke='#6366F1' stroke-width='2.5'/>
+  <polygon points='463,50 473,55 463,60' fill='#6366F1'/>
+  <!-- Step 3 bubble -->
+  <circle cx='500' cy='55' r='30' fill='#F59E0B'/>
+  <text x='500' y='50' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='white'>Step 3</text>
+  <text x='500' y='64' text-anchor='middle' font-family='sans-serif' font-size='9' fill='white'>Review</text>
+  <text x='500' y='98' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>Total + Notes</text>
+  <text x='500' y='112' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#374151'>+ Send</text>
+</svg>
+
+<h2>Step 1: Configure — Customer & Service</h2>
+<p>The first step sets up the context for your quote: who it's for and what type of service you're quoting.</p>
+
+<div class='step'>
+  <strong>1a — Select the Customer</strong>
+  <p>Use the customer search dropdown to find and select the customer you're quoting. Type at least 2 characters to search by name, email, or phone. If the customer doesn't exist yet, click <strong>+ Add New Customer</strong> to create a record inline without leaving the Quote Builder.</p>
+</div>
+
+<div class='step'>
+  <strong>1b — Select the Service Type (Industry)</strong>
+  <p>Choose the service from the industry dropdown. Available options include all service types your company has enabled: Landscaping, Pest Control, Fencing, Sod, Solar, Roofing, Pool Building, or Pool Cleaning. This selection determines which measurement tool appears in Step 2 and which rate is used for the calculation.</p>
+</div>
+
+<div class='step'>
+  <strong>1c — Select the Service Location</strong>
+  <p>The customer's primary address auto-populates. If the customer has multiple properties, use the address dropdown to select the correct one. The address is used in Step 2 to center the satellite map.</p>
+</div>
+
+<div class='step'>
+  <strong>1d — Click Next: Measure Property</strong>
+  <p>Once customer, service type, and address are selected, the <strong>Next: Measure Property</strong> button becomes active (turns green). Click it to advance to Step 2.</p>
+</div>
+
+<h2>Step 2: Measure — GPS + Satellite Drawing Tools</h2>
+<p>Step 2 is the heart of the Quote Builder. A full-screen satellite map loads showing the property. You use measurement tools to draw the area you're quoting.</p>
+
+<div class='step'>
+  <strong>2a — GPS Auto-Locate</strong>
+  <p>Click the <strong>GPS Locate</strong> button (target crosshair icon) to automatically fly the map to the customer's address. The satellite imagery loads at street level, zoomed into the property.</p>
+</div>
+
+<div class='step'>
+  <strong>2b — Select Your Measurement Tool</strong>
+  <p>The toolbar on the left shows measurement tools appropriate for your selected service type:</p>
+  <ul>
+    <li><strong>Polygon tool</strong> — for area measurements (yards, roofs, pools, solar)</li>
+    <li><strong>Polyline tool</strong> — for linear measurements (fencing)</li>
+  </ul>
+</div>
+
+<div class='step'>
+  <strong>2c — Draw Your Measurement</strong>
+  <p>Click on the map to place measurement points. For polygons, click each corner of the area. For polylines, click along the fence or boundary path. Double-click to complete the shape. The measured value (sq ft or lin ft) appears instantly in the right panel.</p>
+</div>
+
+<div class='step'>
+  <strong>2d — Review the Measurement and Price Preview</strong>
+  <p>The right panel shows your measured area and a real-time price preview based on your configured rate. You can draw additional shapes if needed (e.g., multiple lawn zones) — the panel totals all measurements.</p>
+</div>
+
+<div class='step'>
+  <strong>2e — Click Next: Review Quote</strong>
+  <p>When your measurements look correct, click <strong>Next: Review Quote</strong> to move to Step 3.</p>
+</div>
+
+<h2>Step 3: Review — Finalize and Send</h2>
+<p>Step 3 presents the complete quote for your review before it's sent to the customer.</p>
+
+<div class='step'>
+  <strong>3a — Review the Quote Summary</strong>
+  <p>The review screen shows: customer name and address, service type, measured area, rate used, calculated total, and a line-by-line breakdown. Verify all details are correct.</p>
+</div>
+
+<div class='step'>
+  <strong>3b — Adjust the Total (Optional)</strong>
+  <p>If you want to override the calculated total, click the total amount to make it editable. Type in your custom price. The system notes the override so you have a record of both the calculated and actual quote amounts.</p>
+</div>
+
+<div class='step'>
+  <strong>3c — Add Notes</strong>
+  <p>Use the <strong>Notes</strong> field to add any relevant details: scope of work, materials specified, exclusions, payment terms, or follow-up instructions. Notes appear on the customer-facing quote PDF.</p>
+</div>
+
+<div class='step'>
+  <strong>3d — Send the Quote</strong>
+  <p>Click <strong>Send Quote</strong> to email the quote to the customer. A professionally branded email is sent with a link to a quote preview page. You can also click <strong>Save as Draft</strong> to save without sending, or <strong>Download PDF</strong> to save a PDF copy locally.</p>
+</div>
+
+<div class='tip-box'>
+  <strong>Tip — Save Time with Draft Quotes</strong>
+  <p>If you're mid-measurement and need to stop, click Save as Draft. Your customer selection, service type, and measurements are all saved. You can resume the quote later from the Quote Builder page — look for the Drafts tab.</p>
+</div>
+
+<div class='warning-box'>
+  <strong>Quotes Expire After 30 Days by Default</strong>
+  <p>Sent quotes include an expiration date. The default is 30 days from the send date. You can change the expiration date in Step 3 before sending. Expired quotes show a "Expired" badge in your quote list.</p>
+</div>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Skipping GPS locate:</strong> Without clicking GPS Locate, the map may load at a default city view rather than the property. Always use GPS Locate to center on the correct address.</li>
+  <li><strong>Selecting the wrong service type in Step 1:</strong> The service type determines the measurement tool and rate. Selecting the wrong type (e.g., Landscaping instead of Sod) will use the wrong rate. If you realize the mistake in Step 2, click Back to return to Step 1.</li>
+  <li><strong>Not adding notes:</strong> Customers appreciate specificity. Use the notes field to describe exactly what the quote covers so there are no misunderstandings.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I create a quote without measuring on the satellite map?</div><div class="faq-a"><p>Yes. In Step 2, you can skip the satellite measurement and manually enter a square footage or linear footage value in the 'Manual Entry' field in the right panel. This is useful when you already have measurements from a site visit.</p></div></div><div class="faq-item"><div class="faq-q">How do I go back to a previous step to fix something?</div><div class="faq-a"><p>Click the step indicator at the top of the Quote Builder (e.g., 'Step 1: Configure') to navigate back. Your data in subsequent steps is preserved unless you change the service type or customer, which would clear measurements tied to the previous selection.</p></div></div><div class="faq-item"><div class="faq-q">Can multiple team members work on the same quote?</div><div class="faq-a"><p>Currently, quotes are associated with one creator. However, any team member with Sales Rep or Company Admin permissions can view and edit saved draft quotes from the Quote Builder page. Full collaboration features are on the product roadmap.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

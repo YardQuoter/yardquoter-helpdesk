@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Measuring Pool Area — YardQuoter Help Center</title>
+  <meta name="description" content="Use the pool polygon tool to measure swimming pool surface area for pool building and cleaning quotes."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>Measuring Pool Area</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Measuring Pool Area</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Measuring Pool Area</h2>
+<p>Whether you're quoting a new pool build or a recurring pool cleaning service, YardQuoter's <strong>pool polygon tool</strong> lets you measure a pool's surface area directly from the satellite map. For new builds, you can measure the proposed pool footprint. For cleaning services on existing pools, you trace the visible pool outline in the satellite image.</p>
+
+<svg width='100%' viewBox='0 0 560 200' xmlns='http://www.w3.org/2000/svg' style='max-width:560px;display:block;margin:24px auto;'>
+  <rect width='560' height='200' rx='10' fill='#DBEAFE' opacity='0.5'/>
+  <rect width='560' height='200' rx='10' fill='none' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- Pool shape (kidney) approximation -->
+  <ellipse cx='230' cy='105' rx='130' ry='65' fill='#3B82F6' opacity='0.3' stroke='#6366F1' stroke-width='2.5'/>
+  <!-- Measurement points -->
+  <circle cx='100' cy='105' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='140' cy='55' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='230' cy='42' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='320' cy='60' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='360' cy='105' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='320' cy='155' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <circle cx='140' cy='155' r='5' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <!-- Measurement panel -->
+  <rect x='395' y='70' width='145' height='60' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1.5'/>
+  <text x='467' y='93' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#6B7280'>Pool Area</text>
+  <text x='467' y='112' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='#6366F1'>312 sq ft</text>
+  <text x='467' y='126' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#10B981'>7 points</text>
+  <!-- Arrow -->
+  <line x1='360' y1='105' x2='392' y2='100' stroke='#9CA3AF' stroke-width='1' stroke-dasharray='3,2'/>
+</svg>
+
+<h2>Step-by-Step: Measuring Pool Surface Area</h2>
+
+<div class='step'>
+  <strong>Step 1 — Select Your Service Type</strong>
+  <p>In Step 1 of the Quote Builder, select your customer and choose either <strong>Pool Building</strong> or <strong>Pool Cleaning</strong> as the service type. Click <strong>Next: Measure Property</strong>. The satellite map loads centered on the customer's address.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Locate the Pool on the Satellite Image</strong>
+  <p>Zoom into the backyard area. Existing pools are visible as bright blue rectangles, ovals, or irregular shapes in the satellite image. If quoting a new pool build, identify the proposed installation area (typically the backyard).</p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Select the Pool Polygon Tool</strong>
+  <p>In the left toolbar, click the <strong>Pool Polygon</strong> tool (represented by a pool icon or outlined polygon shape). A tooltip reads: <em>"Click to place corners. Double-click to close."</em></p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Trace the Pool Outline</strong>
+  <p>Click around the perimeter of the pool, placing a point at each corner or curve change. For rectangular pools, you only need 4 clicks. For kidney-shaped or irregular pools, place more points to closely follow the outline. Use 8–12 points for complex shapes.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Close the Polygon</strong>
+  <p>Double-click on your final point to close the polygon. YardQuoter connects the last point back to the first point automatically and calculates the enclosed area. The <strong>Pool Area</strong> in square feet appears in the right measurement panel.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 6 — Review the Calculation</strong>
+  <p>The measurement panel shows the pool's square footage and the price preview based on your configured rate. For pool cleaning, this typically translates to a monthly service cost. For pool building, it forms the base of your material and labor estimate.</p>
+</div>
+
+<h2>Tips for Accurate Pool Measurement</h2>
+
+<div class='tip-box'>
+  <strong>Tip — Zoom In for Precision</strong>
+  <p>The more you zoom in on the satellite map, the more precisely you can trace the pool edge. At full zoom, each pixel represents just a few inches in real life, giving you very accurate measurements.</p>
+</div>
+
+<div class='tip-box'>
+  <strong>Tip — Pool Building vs. Pool Cleaning Rates</strong>
+  <p>Pool Building quotes typically use a per-square-foot rate for construction costs. Pool Cleaning quotes often use a flat monthly rate or a tiered rate based on pool size. Configure these separately under Settings → Pricing by service type.</p>
+</div>
+
+<h2>Measuring Pool Deck Area</h2>
+<p>If your pool service includes the surrounding deck (for cleaning or construction), you can draw a second polygon around the deck perimeter and subtract the pool polygon area. Use the <strong>Subtract Area</strong> option in the measurement panel to get the net deck-only square footage.</p>
+
+<h2>For New Pool Build Quotes</h2>
+<p>When quoting a new pool installation, you won't see a pool in the satellite image yet. Instead:</p>
+<ol>
+  <li>Draw the polygon in the backyard area where the pool will be placed.</li>
+  <li>Use standard pool dimensions (e.g., 15×30 ft = 450 sq ft) as a reference.</li>
+  <li>Note in the quote that measurements are preliminary and subject to site survey.</li>
+</ol>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Including the pool coping:</strong> The coping (the tile/stone border) adds 1–2 feet around the water surface. Decide whether your measurement should include coping and be consistent across quotes.</li>
+  <li><strong>Forgetting to close the polygon:</strong> Always double-click to close. An open polygon will not calculate area.</li>
+  <li><strong>Low satellite resolution:</strong> Some addresses have low-resolution satellite imagery. If you can't clearly see the pool, note approximate dimensions in the quote and flag for on-site measurement.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I measure pool volume (gallons) instead of surface area?</div><div class="faq-a"><p>YardQuoter currently measures pool surface area in square feet. Pool volume calculation requires depth information, which varies across the pool length. You can estimate volume by multiplying surface area × average depth × 7.48 (gallons per cubic foot) and add this as a note to the quote.</p></div></div><div class="faq-item"><div class="faq-q">What if the pool isn't visible in the satellite image?</div><div class="faq-a"><p>For new pool construction quotes, draw the polygon where the pool will be installed using your planned dimensions. Add a note to the quote indicating the measurements are based on the proposed design, pending final site survey.</p></div></div><div class="faq-item"><div class="faq-q">How do I quote both the pool and the yard for a combined service?</div><div class="faq-a"><p>Draw separate polygons: one for the pool area and one for the yard area. The measurement panel tracks each shape separately and displays individual and combined totals. You can assign different rates to each measurement zone.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Approving/Suspending Companies — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how Platform Admins activate pending company accounts and suspend active companies — and what each status change means for the company's access."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/platform-admin.html">Platform Admin</a>
+      <span class="sep">›</span>
+      <span>Approving/Suspending Companies</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Approving/Suspending Companies</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Platform Admin</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Overview</h2>
+<p>Platform Admins control whether individual companies can access YardQuoter by managing their status. New companies may require manual approval before gaining full access, and problematic or non-paying accounts can be suspended to restrict platform access while preserving their data.</p>
+
+<h2>Company Status Types</h2>
+<ul>
+  <li><strong>Pending</strong> — Company has registered but is awaiting admin review or hasn't completed onboarding. Limited access to the platform.</li>
+  <li><strong>Active</strong> — Full platform access granted. Normal operational status.</li>
+  <li><strong>Suspended</strong> — Access is blocked. The company can log in but sees a suspension notice and cannot use any features.</li>
+</ul>
+
+<h2>Approving a Pending Company</h2>
+
+<div class='step'>
+<strong>Step 1 — Find the Pending Company</strong>
+<p>In the Admin Panel → Companies tab, use the <strong>Status</strong> filter and select <strong>Pending</strong>. This shows only companies awaiting approval.</p>
+</div>
+
+<div class='step'>
+<strong>Step 2 — Review the Company</strong>
+<p>Click the company name to open its detail view. Review:</p>
+<ul>
+  <li>Company name, address, and industry</li>
+  <li>Primary admin's name and email (verify it looks legitimate)</li>
+  <li>Subscription plan they selected</li>
+  <li>Any notes from the registration form</li>
+</ul>
+</div>
+
+<div class='step'>
+<strong>Step 3 — Approve the Company</strong>
+<p>In the company detail view, click the green <strong>Approve Company</strong> button in the top action bar. A confirmation modal appears: <em>"Are you sure you want to approve [Company Name]? They will gain full platform access immediately."</em></p>
+<p>Click <strong>Confirm Approval</strong>. The company's status changes to Active, and the Company Admin receives an automated welcome email confirming their account is approved and ready to use.</p>
+</div>
+
+<div class='tip-box'>Tip: You can also approve a company directly from the list view without opening the detail page. Click the three-dot menu (⋯) on any Pending company's row and select "Approve."</div>
+
+<h2>Suspending an Active Company</h2>
+
+<div class='step'>
+<strong>Step 1 — Find the Company</strong>
+<p>Search for or browse to the company you need to suspend in the Companies tab.</p>
+</div>
+
+<div class='step'>
+<strong>Step 2 — Open the Company Detail View</strong>
+<p>Click the company name to open its detail view.</p>
+</div>
+
+<div class='step'>
+<strong>Step 3 — Suspend the Company</strong>
+<p>Click the red <strong>Suspend Company</strong> button in the top action bar. A confirmation modal appears requiring you to:</p>
+<ul>
+  <li>Select a <strong>Suspension Reason</strong> from a dropdown (e.g., Non-payment, Terms Violation, Request from Company, Fraud Investigation).</li>
+  <li>Optionally enter a <strong>Note</strong> with additional context (internal only — not shown to the company).</li>
+</ul>
+<p>Click <strong>Confirm Suspension</strong> to proceed.</p>
+</div>
+
+<div class='warning-box'>Warning: Suspension takes effect immediately. All users of the suspended company — Company Admins, Crew Managers, Sales Reps, and Service Reps — will be locked out instantly upon their next page action or login attempt. They will see a suspension notice explaining their account is inactive and asking them to contact support.</div>
+
+<h2>What Happens When a Company Is Suspended?</h2>
+<ul>
+  <li>All users see a full-screen suspension notice when they log in or try to access any page.</li>
+  <li>No new quotes, invoices, or field reports can be created.</li>
+  <li>Customers cannot access any customer-facing links (e.g., signing contracts or viewing quotes).</li>
+  <li>All data is preserved — nothing is deleted. If the suspension is lifted, the company returns to exactly where they left off.</li>
+  <li>Automated emails from the company (e.g., scheduled invoice reminders) are paused during suspension.</li>
+</ul>
+
+<h2>Lifting a Suspension (Reactivating)</h2>
+<p>To reactivate a suspended company, open its detail view and click <strong>Reactivate Company</strong>. Confirm in the modal. The company's status returns to Active immediately, and users can log back in and resume work. An email notification is sent to the Company Admin informing them that access has been restored.</p>
+
+<h2>Suspension Log</h2>
+<p>Every suspension and reactivation is logged in the company's <strong>Activity Panel</strong> in the detail view, including the date, reason, and which Platform Admin made the change. This audit trail is permanent.</p>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can a Company Admin appeal a suspension directly through the platform?</div><div class="faq-a"><p>No. Suspended accounts cannot access the platform to submit appeals. The Company Admin would need to contact your support team by email or phone. Platform Admins can add a custom support contact message to the suspension notice screen.</p></div></div><div class="faq-item"><div class="faq-q">What happens to a company's active routes and scheduled jobs when they're suspended?</div><div class="faq-a"><p>Routes and job schedules are preserved but no new activity can be taken. If the suspension is lifted quickly, the company can resume their schedule. If suspension lasts past scheduled job dates, those dates are not automatically rescheduled.</p></div></div><div class="faq-item"><div class="faq-q">Can I set a suspension to automatically lift after a certain date?</div><div class="faq-a"><p>Not currently. Suspensions must be manually lifted by a Platform Admin. We recommend setting a calendar reminder to review and potentially reactivate if the underlying issue (e.g., payment) is resolved.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="managing-all-companies.html">Managing All Companies</a><a href="managing-all-platform-users.html">Managing All Platform Users</a><a href="admin-dashboard-analytics.html">Admin Dashboard & Analytics</a><a href="admin-dashboard-and-analytics.html">Admin Dashboard & Analytics</a></div></div>
+
+    <a href="../categories/platform-admin.html" class="back-link">← Back to Platform Admin</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

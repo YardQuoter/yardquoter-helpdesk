@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Understanding Your Dashboard — YardQuoter Help Center</title>
+  <meta name="description" content="Learn what each KPI card, stat, and quick action on your Dashboard means."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/getting-started.html">Getting Started</a>
+      <span class="sep">›</span>
+      <span>Understanding Your Dashboard</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Understanding Your Dashboard</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Getting Started</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Understanding Your Dashboard</h2>
+<p>The Dashboard is the first screen you see when you log in. It gives you a real-time snapshot of your business — active quotes, recent activity, outstanding payments, and team status — all in one place.</p>
+
+<svg width='100%' viewBox='0 0 620 260' xmlns='http://www.w3.org/2000/svg' style='max-width:620px;display:block;margin:24px auto;'>
+  <rect width='620' height='260' rx='12' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- Sidebar -->
+  <rect x='0' y='0' width='60' height='260' rx='12' fill='#111827'/>
+  <rect x='0' y='0' width='12' height='260' fill='#111827'/>
+  <!-- KPI Cards row -->
+  <rect x='75' y='15' width='120' height='60' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='135' y='38' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#6B7280'>Total Quotes</text>
+  <text x='135' y='58' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#10B981'>24</text>
+
+  <rect x='205' y='15' width='120' height='60' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='265' y='38' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#6B7280'>Open Invoices</text>
+  <text x='265' y='58' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#6366F1'>$3,240</text>
+
+  <rect x='335' y='15' width='120' height='60' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='395' y='38' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#6B7280'>Customers</text>
+  <text x='395' y='58' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#111827'>87</text>
+
+  <rect x='465' y='15' width='120' height='60' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='525' y='38' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#6B7280'>Active Crews</text>
+  <text x='525' y='58' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='700' fill='#111827'>4</text>
+
+  <!-- Activity feed -->
+  <rect x='75' y='90' width='300' height='155' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='95' y='112' font-family='sans-serif' font-size='10' font-weight='700' fill='#111827'>Recent Activity</text>
+  <circle cx='95' cy='130' r='5' fill='#10B981'/>
+  <text x='108' y='134' font-family='sans-serif' font-size='9' fill='#374151'>Quote sent to J. Smith — $480</text>
+  <circle cx='95' cy='150' r='5' fill='#6366F1'/>
+  <text x='108' y='154' font-family='sans-serif' font-size='9' fill='#374151'>Invoice paid — Williams Property</text>
+  <circle cx='95' cy='170' r='5' fill='#F59E0B'/>
+  <text x='108' y='174' font-family='sans-serif' font-size='9' fill='#374151'>New lead — 142 Maple Dr</text>
+  <circle cx='95' cy='190' r='5' fill='#10B981'/>
+  <text x='108' y='194' font-family='sans-serif' font-size='9' fill='#374151'>Contract signed — Park Ave</text>
+  <circle cx='95' cy='210' r='5' fill='#EF4444'/>
+  <text x='108' y='214' font-family='sans-serif' font-size='9' fill='#374151'>Roll call incomplete — Crew B</text>
+
+  <!-- Quick Actions -->
+  <rect x='385' y='90' width='200' height='155' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='405' y='112' font-family='sans-serif' font-size='10' font-weight='700' fill='#111827'>Quick Actions</text>
+  <rect x='405' y='120' width='160' height='26' rx='5' fill='#10B981'/>
+  <text x='485' y='137' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='white'>+ New Quote</text>
+  <rect x='405' y='152' width='160' height='26' rx='5' fill='#6366F1'/>
+  <text x='485' y='169' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='white'>+ Add Customer</text>
+  <rect x='405' y='184' width='160' height='26' rx='5' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='485' y='201' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#374151'>View Invoices</text>
+  <rect x='405' y='216' width='160' height='20' rx='5' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='485' y='229' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#374151'>Field Reports</text>
+</svg>
+
+<h2>KPI Cards</h2>
+<p>The four cards across the top of the dashboard give you your most important numbers at a glance:</p>
+
+<h3>Total Quotes</h3>
+<p>The count of all quotes created this month. Click this card to jump directly to the Quote Builder list filtered to the current month. A green upward arrow indicates growth compared to last month; a red downward arrow indicates a decline.</p>
+
+<h3>Open Invoices</h3>
+<p>The total dollar value of all unpaid invoices currently outstanding. This is your accounts receivable at a glance. Clicking this card opens the Invoices page filtered to <strong>Unpaid</strong> status.</p>
+
+<h3>Customers</h3>
+<p>The total number of customer records in your account. This is a cumulative count — it does not reset monthly. Click to open the full Customers list.</p>
+
+<h3>Active Crews</h3>
+<p>The number of crews that have at least one member assigned and are not marked as inactive. Click to open the Crews page.</p>
+
+<h2>Recent Activity Feed</h2>
+<p>The Recent Activity section shows a live log of events across your account. Each entry is color-coded by type:</p>
+<ul>
+  <li><span style='color:#10B981;font-weight:600;'>Green dot</span> — Quote sent or contract signed</li>
+  <li><span style='color:#6366F1;font-weight:600;'>Indigo dot</span> — Invoice paid or payment received</li>
+  <li><span style='color:#F59E0B;font-weight:600;'>Amber dot</span> — New lead added or campaign activity</li>
+  <li><span style='color:#EF4444;font-weight:600;'>Red dot</span> — Action needed (incomplete roll call, overdue invoice)</li>
+</ul>
+<p>Click any activity item to open the related record directly.</p>
+
+<h2>Quick Actions</h2>
+<p>The Quick Actions panel on the right provides one-click shortcuts to the most common tasks:</p>
+<ul>
+  <li><strong>+ New Quote</strong> — Opens the Quote Builder to start a new quote immediately</li>
+  <li><strong>+ Add Customer</strong> — Opens the new customer form</li>
+  <li><strong>View Invoices</strong> — Jumps to the Invoices page</li>
+  <li><strong>Field Reports</strong> — Opens the Field Reports list for today</li>
+</ul>
+
+<h2>What the Dashboard Shows vs. Hides</h2>
+<p>The dashboard respects your user role. <strong>Service Reps</strong> only see their own assignments and field reports. <strong>Crew Managers</strong> see crew-level stats. <strong>Company Admins</strong> see full company-wide data. This means the numbers on your dashboard may differ from a colleague's.</p>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> The dashboard data refreshes in real time. If you just sent a quote or recorded a payment, the KPI cards will update within a few seconds without needing to reload the page.
+</div>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Why do my KPI numbers look different from my colleague's dashboard?</div><div class="faq-a"><p>The dashboard is role-aware. Company Admins see company-wide totals, while Sales Reps only see quotes and customers they personally manage, and Service Reps only see their own assignments. This is by design.</p></div></div><div class="faq-item"><div class="faq-q">Can I customize which KPI cards appear on my dashboard?</div><div class="faq-a"><p>Dashboard card customization is on the product roadmap. Currently, the four cards (Total Quotes, Open Invoices, Customers, Active Crews) are fixed for all Company Admin accounts.</p></div></div><div class="faq-item"><div class="faq-q">How far back does the Recent Activity feed go?</div><div class="faq-a"><p>The Recent Activity feed shows the 50 most recent events across your account, regardless of date. To see older activity, use the Analytics section which offers full historical reporting.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="creating-your-account.html">Creating Your Account</a><a href="company-onboarding-walkthrough.html">Company Onboarding Walkthrough</a><a href="navigating-the-sidebar-menu.html">Navigating the Sidebar Menu</a><a href="setting-up-your-company-profile.html">Setting Up Your Company Profile</a></div></div>
+
+    <a href="../categories/getting-started.html" class="back-link">← Back to Getting Started</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

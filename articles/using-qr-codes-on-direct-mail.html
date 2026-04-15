@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Using QR Codes on Direct Mail — YardQuoter Help Center</title>
+  <meta name="description" content="Understand how YardQuoter generates unique QR codes for mailer cards, how they link to personalized landing pages, and how scans are tracked to generate leads automatically."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/lead-generation-marketing.html">Lead Generation & Marketing</a>
+      <span class="sep">›</span>
+      <span>Using QR Codes on Direct Mail</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Using QR Codes on Direct Mail</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Lead Generation & Marketing</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Using QR Codes on Direct Mail</h2><p>QR codes are one of the most powerful features of YardQuoter's direct mail system. When a recipient scans the QR code on your mailer card, they are taken to a personalized landing page where they can request a quote &mdash; and that scan is automatically recorded in YardQuoter as a response, creating a lead for your sales team.</p><h2>How QR Codes Work in YardQuoter</h2><ol><li><strong>Design:</strong> You include a QR code on your mailer card design by enabling the QR Code toggle during card creation</li><li><strong>Campaign Launch:</strong> When you launch a campaign using that card, YardQuoter generates a unique QR code URL for the campaign</li><li><strong>Scan:</strong> A recipient receives the card, scans the QR code with their phone camera</li><li><strong>Landing Page:</strong> The recipient is taken to a YardQuoter-hosted landing page for your company</li><li><strong>Lead Capture:</strong> The recipient fills in their name and contact details to request a quote</li><li><strong>Automatic Lead Creation:</strong> YardQuoter records the scan and creates a new lead in your Leads pipeline with the source tagged as the campaign</li><li><strong>Notification:</strong> Your sales team is notified of the new lead for immediate follow-up</li></ol><div class="tip-box"><strong>No App Required:</strong> Recipients do not need any special app to scan the QR code. The built-in camera app on any modern iPhone or Android phone can scan QR codes natively. Just point the camera at the code and tap the link that appears.</div><h2>The Personalized Landing Page</h2><p>When a recipient scans the QR code, they see a landing page that includes:</p><ul><li>Your company name and logo</li><li>A brief description of your services (pulled from your campaign and card design)</li><li>A <strong>Request a Quote</strong> form with fields for name, email, phone, and property address</li><li>A clear call-to-action button</li></ul><p>The landing page is mobile-optimized &mdash; since nearly all QR code scans happen on smartphones, the page is designed for a thumb-friendly experience.</p><h2>How Scans Are Tracked</h2><p>YardQuoter tracks every QR code scan for your campaign:</p><ul><li><strong>Scan recorded immediately</strong> &mdash; even if the visitor does not fill out the form, the scan itself is logged (the visitor's device type and time are captured)</li><li><strong>Form submission creates a lead</strong> &mdash; when the visitor completes the quote request form, a full lead record is created automatically in your Leads pipeline</li><li><strong>Source attribution</strong> &mdash; the lead's Source field is automatically set to the campaign name so you know exactly which mailer generated the inquiry</li></ul><div class="tip-box"><strong>QR Code vs. Scan vs. Lead:</strong> A single QR code can receive multiple scans (curious recipients may scan more than once). Each unique form submission creates one lead. The scan count and lead count in campaign metrics are therefore different numbers.</div><h2>Viewing QR Code Performance</h2><p>To see QR code scan data for a campaign:</p><ol><li>Navigate to <strong>Campaigns</strong> in the sidebar</li><li>Click on the campaign to open its detail page</li><li>In the Metrics panel, view <strong>QR Scans</strong> and <strong>Leads from Campaign</strong></li><li>The Responders table below shows each scan with timestamp and lead status</li></ol><h2>Best Practices for QR Codes on Mailers</h2><ul><li><strong>Print size matters:</strong> QR codes should be at least 1 inch &times; 1 inch on the printed card for reliable scanning. Smaller codes may fail to scan in poor lighting.</li><li><strong>Add a call-to-action near the code:</strong> Print text like Scan for a Free Quote directly below the QR code. Many recipients don't instinctively know what to do with a QR code without a prompt.</li><li><strong>Test before printing:</strong> After setting up your card design with a QR code, scan the preview QR code from your screen to verify it works and the landing page loads correctly.</li><li><strong>Respond fast:</strong> When a QR scan creates a lead, your goal is to follow up within hours &mdash; not days. Recipients who scan are actively interested right now.</li></ul><div class="warning-box"><strong>QR Codes Are Campaign-Specific:</strong> Each campaign generates its own unique QR code. QR codes from one campaign cannot be reused in another campaign. If you reuse a card design in a new campaign, a new QR code is generated for the new campaign so tracking remains accurate.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>No text prompt near the QR code:</strong> A bare QR code with no instruction is ignored by many recipients. Always add a short instruction like Scan Me or Get Your Free Quote.</li><li><strong>QR code printed too small:</strong> A code that is too small fails to scan from a normal arm's length. Keep codes at 1 inch minimum.</li><li><strong>Slow follow-up on scans:</strong> QR scan leads are high-intent &mdash; they took action because they were interested right now. A slow response from your team lets that interest cool. Build a same-day follow-up process.</li><li><strong>Assuming all recipients will scan:</strong> QR codes typically capture 2-10% of recipients. Mailer cards should also include a phone number for recipients who prefer to call directly.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I use the QR code to direct recipients to my own external website instead of a YardQuoter landing page?</div><div class="faq-a"><p>Currently, QR codes on YardQuoter mailer cards link to YardQuoter-hosted landing pages so that scan tracking and automatic lead creation work correctly. Linking to an external URL is not supported.</p></div></div><div class="faq-item"><div class="faq-q">What happens if someone scans the QR code but doesn't fill out the form?</div><div class="faq-a"><p>The scan is recorded in your campaign metrics as a QR scan, but no lead record is created. Only form submissions create leads. This gives you two data points: how many people were interested enough to scan, and how many followed through to request a quote.</p></div></div><div class="faq-item"><div class="faq-q">Can I add a QR code to my mailer after the card design is already saved?</div><div class="faq-a"><p>Yes. Open the card design in edit mode and enable the QR Code toggle. Save the updated design. The QR code will be included in any new campaigns that use this card going forward.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="understanding-the-lead-pipeline.html">Understanding the Lead Pipeline</a><a href="how-to-add-track-leads.html">How to Add & Track Leads</a><a href="converting-leads-to-customers.html">Converting Leads to Customers</a><a href="designing-mailer-cards.html">Designing Mailer Cards</a></div></div>
+
+    <a href="../categories/lead-generation-marketing.html" class="back-link">← Back to Lead Generation & Marketing</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Setting Package Pricing by Industry — YardQuoter Help Center</title>
+  <meta name="description" content="Configure different price points for the same service package across industries — for example, charging differently for lawn care versus roofing versus pool cleaning."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/service-packages.html">Service Packages</a>
+      <span class="sep">›</span>
+      <span>Setting Package Pricing by Industry</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Setting Package Pricing by Industry</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Service Packages</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Why Industry-Specific Pricing?</h2>
+<p>Many companies operate across multiple service industries and need different pricing structures for each. A "Property Inspection" package might cost $150 for a pool inspection but $350 for a roofing inspection — same package concept, different price by industry. YardQuoter lets you set unique pricing for each industry within a single package, eliminating the need to create duplicate packages just for pricing differences.</p>
+
+<h2>Accessing Industry Pricing</h2>
+<p>Navigate to <strong>Service Packages</strong> in the sidebar. Open an existing package by clicking its name or the edit (pencil) icon. On the package edit form, scroll down to the <strong>Industry Pricing</strong> section — it appears below the base price and industry selection checkboxes.</p>
+
+<h2>How the Industry Pricing Section Works</h2>
+<p>The Industry Pricing section is a table that lists each industry you checked in the "Applicable Industries" step. For each industry, you can configure an <strong>override price</strong> that replaces the base price when a quote is created for a customer in that industry.</p>
+<p>The table has the following columns:</p>
+<ul>
+  <li><strong>Industry</strong> — Name of the industry (e.g., Roofing, Pool Cleaning).</li>
+  <li><strong>Use Base Price</strong> — A toggle. When ON, the base price is used for this industry. When OFF, you enter a custom price.</li>
+  <li><strong>Custom Price</strong> — Appears when "Use Base Price" is toggled off. Enter the price for this specific industry.</li>
+  <li><strong>Pricing Unit</strong> — A per-industry dropdown allowing you to also override the unit (Flat Rate, Per Sq Ft, Per Linear Ft, etc.).</li>
+</ul>
+
+<h2>Step-by-Step: Setting Industry-Specific Prices</h2>
+
+<div class='step'>
+<strong>Step 1 — Toggle Off "Use Base Price" for Target Industries</strong>
+<p>In the Industry Pricing table, find the row for the industry you want to customize. Click the <strong>Use Base Price</strong> toggle to switch it from ON (green) to OFF (gray). The row expands to show the <strong>Custom Price</strong> input field and the <strong>Pricing Unit</strong> dropdown.</p>
+</div>
+
+<div class='step'>
+<strong>Step 2 — Enter the Custom Price</strong>
+<p>Type the price in the Custom Price field. This should be the numeric value only (no $ sign — the system adds currency formatting). For example, for a roofing inspection package priced at $350, enter <strong>350</strong>.</p>
+</div>
+
+<div class='step'>
+<strong>Step 3 — Select the Pricing Unit for This Industry</strong>
+<p>If this industry's pricing model differs from the base (e.g., lawn care is per sq ft but roofing is flat rate), change the Pricing Unit dropdown for that row. Your options are the same as the base price unit: Flat Rate, Per Sq Ft, Per Linear Ft, Per Unit, Per Visit.</p>
+</div>
+
+<div class='step'>
+<strong>Step 4 — Repeat for Each Industry That Needs Custom Pricing</strong>
+<p>Go through each industry row and either leave "Use Base Price" toggled ON or configure a custom price. Industries left on the base price will use the main package price when quoted.</p>
+</div>
+
+<div class='step'>
+<strong>Step 5 — Save the Package</strong>
+<p>Click <strong>Save Package</strong> at the bottom of the form. All industry price configurations are saved together.</p>
+</div>
+
+<div class='tip-box'>Tip: You can set up a package where some industries use a flat rate while others use per sq ft pricing — the unit override makes this fully flexible without requiring multiple packages.</div>
+
+<h2>How Industry Pricing Appears in Quotes</h2>
+<p>When a Sales Rep selects this package in the quote builder, YardQuoter automatically detects the industry of the job and applies the correct industry-specific price. The Sales Rep sees the pre-filled price for their industry and can further adjust it if needed. This automation reduces pricing errors and speeds up quote creation.</p>
+
+<h2>Example Configuration</h2>
+<table>
+  <thead><tr><th>Industry</th><th>Use Base Price?</th><th>Custom Price</th><th>Unit</th></tr></thead>
+  <tbody>
+    <tr><td>Landscaping</td><td>Yes (base: $75)</td><td>—</td><td>Per Sq Ft</td></tr>
+    <tr><td>Roofing</td><td>No</td><td>$350</td><td>Flat Rate</td></tr>
+    <tr><td>Pool Cleaning</td><td>No</td><td>$120</td><td>Per Visit</td></tr>
+    <tr><td>Pest Control</td><td>No</td><td>$90</td><td>Flat Rate</td></tr>
+  </tbody>
+</table>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">What happens if an industry is checked in the Applicable Industries section but I don't set a custom price for it?</div><div class="faq-a"><p>It will use the base price by default. The "Use Base Price" toggle is ON by default for all industries, so unless you explicitly toggle it off and enter a custom price, the base price applies.</p></div></div><div class="faq-item"><div class="faq-q">Can I set a price of $0 for an industry (e.g., to make a package free for a specific service)?</div><div class="faq-a"><p>Yes. Enter 0 in the Custom Price field. The quote will show $0.00 for that industry. This can be useful for promotional packages or internal administrative jobs.</p></div></div><div class="faq-item"><div class="faq-q">Can a Sales Rep override the industry price when creating a quote?</div><div class="faq-a"><p>Yes. The industry price pre-fills the price field in the quote builder, but Sales Reps can manually change it during quote creation. This gives managers consistent defaults while preserving the rep's flexibility for negotiated pricing.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="creating-service-packages.html">Creating Service Packages</a><a href="assigning-packages-to-quotes.html">Assigning Packages to Quotes</a></div></div>
+
+    <a href="../categories/service-packages.html" class="back-link">← Back to Service Packages</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

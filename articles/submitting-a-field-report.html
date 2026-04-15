@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submitting a Field Report — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to document on-site work by submitting a field report — including photos, notes, job status, and condition details."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/field-operations.html">Field Operations</a>
+      <span class="sep">›</span>
+      <span>Submitting a Field Report</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Submitting a Field Report</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Field Operations</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>What Are Field Reports?</h2>
+<p>Field reports are the primary way Service Reps document work performed at a customer's property. They capture photos, written notes, job status updates, and site condition observations — creating a timestamped record that Crew Managers, Company Admins, and Sales Reps can review in the office. Field reports improve accountability, protect your company in disputes, and give customers confidence that work was completed properly.</p>
+
+<h2>Navigating to the Field Reports Page</h2>
+<p>In the left sidebar, click <strong>Field Reports</strong> (represented by a clipboard icon). The page opens to a list of all existing reports. To start a new one, click the <strong>+ New Report</strong> button in the top-right corner.</p>
+
+<h2>Step-by-Step: Creating a New Field Report</h2>
+
+<div class='step'>
+<strong>Step 1 — Select the Job &amp; Customer</strong>
+<p>A modal or form panel opens. The first required fields are:</p>
+<ul>
+  <li><strong>Customer</strong> — Begin typing the customer's name or address and select from the auto-complete dropdown.</li>
+  <li><strong>Job / Quote</strong> — Once a customer is selected, a second dropdown populates with their associated quotes and active jobs. Select the relevant job.</li>
+</ul>
+<p>If no job exists yet for a customer, you can still submit a report by leaving the Job field blank — the report will be filed under the customer account only.</p>
+</div>
+
+<div class='step'>
+<strong>Step 2 — Set the Report Date &amp; Status</strong>
+<p>The <strong>Report Date</strong> field defaults to today's date. Tap the calendar icon to change it if you're filing a report for work done on a previous day.</p>
+<p>Set the <strong>Job Status</strong> using the radio buttons or dropdown:</p>
+<ul>
+  <li><strong>In Progress</strong> — Work has started but is not yet complete.</li>
+  <li><strong>Completed</strong> — All tasks for this visit are done.</li>
+  <li><strong>Paused</strong> — Work stopped due to weather, materials, or other factors.</li>
+  <li><strong>Follow-Up Required</strong> — An issue was found that needs attention before the job can proceed.</li>
+</ul>
+</div>
+
+<div class='step'>
+<strong>Step 3 — Add Photos</strong>
+<p>The photo upload area is a dashed-border rectangular zone labeled <strong>"Drop photos here or tap to browse."</strong> You can:</p>
+<ul>
+  <li>Drag and drop image files directly onto the zone from your desktop.</li>
+  <li>Click/tap the zone to open your device file picker or camera roll.</li>
+  <li>On mobile, tapping the zone will prompt you to take a new photo with your camera or choose an existing one from your gallery.</li>
+</ul>
+<p>Accepted formats: JPG, PNG, HEIC, WebP. Maximum file size: 15 MB per photo. You can upload up to 20 photos per report.</p>
+<p>After uploading, each photo appears as a thumbnail below the upload zone. Hover over a thumbnail to see a <strong>trash icon</strong> to remove it, or click the thumbnail to open a full-size preview.</p>
+<div class='tip-box'>Tip: Take a "before" photo when you arrive and an "after" photo when the job is done. This two-photo approach gives the clearest documentation of work completed.</div>
+</div>
+
+<div class='step'>
+<strong>Step 4 — Write Notes</strong>
+<p>The <strong>Notes</strong> field is a large free-text area. Use it to describe:</p>
+<ul>
+  <li>What work was performed during this visit</li>
+  <li>Materials or equipment used</li>
+  <li>Any issues encountered (e.g., locked gate, aggressive pet)</li>
+  <li>Customer feedback received on-site</li>
+</ul>
+<p>There is no character limit. Notes support line breaks but do not support rich text formatting.</p>
+</div>
+
+<div class='step'>
+<strong>Step 5 — Fill In the Condition Report</strong>
+<p>Below the notes section is the <strong>Condition Report</strong> panel — a structured checklist for documenting site conditions. Depending on your industry configuration, you may see fields such as:</p>
+<ul>
+  <li>Lawn condition (scale of 1–5 stars)</li>
+  <li>Observed hazards (toggle list)</li>
+  <li>Equipment damage observed (yes/no + notes)</li>
+  <li>Customer present at time of service (yes/no)</li>
+</ul>
+<p>Complete as many condition fields as are relevant to the visit.</p>
+</div>
+
+<div class='step'>
+<strong>Step 6 — Submit the Report</strong>
+<p>Click the green <strong>Submit Report</strong> button. You'll see a confirmation toast notification: <em>"Field report submitted successfully."</em> The report is immediately visible to Crew Managers and Company Admins in the office.</p>
+</div>
+
+<div class='warning-box'>Warning: Once submitted, a field report cannot be deleted by Service Reps. Only a Company Admin can remove a report. If you submitted in error, contact your manager immediately.</div>
+
+<h2>Editing a Submitted Report</h2>
+<p>Service Reps can edit their own reports within <strong>24 hours</strong> of submission. Open the report from the Field Reports list and click <strong>Edit Report</strong> in the top-right. After 24 hours, the report locks and only a Crew Manager or Company Admin can make changes.</p>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li>Not selecting the correct job — a report filed under the wrong job creates confusion for invoicing and scheduling.</li>
+  <li>Uploading blurry or dark photos — take photos in good lighting and ensure the subject is clear.</li>
+  <li>Leaving the status as "In Progress" when work is complete — always update the status accurately so the office knows the job is done.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I submit a field report without photos?</div><div class="faq-a"><p>Yes. Photos are strongly recommended but not required. You can submit a report with only notes and a status update. However, photos provide important documentation, especially for jobs that may have disputes.</p></div></div><div class="faq-item"><div class="faq-q">Who can see my field reports?</div><div class="faq-a"><p>Field reports are visible to the Service Rep who submitted them, their Crew Manager, and all Company Admins. Sales Reps can also view field reports linked to their customers.</p></div></div><div class="faq-item"><div class="faq-q">What happens if I select the wrong customer?</div><div class="faq-a"><p>If you catch the mistake within 24 hours, open the report and click Edit Report to change the customer and job. After 24 hours, ask your Company Admin to reassign the report.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="viewing-field-reports.html">Viewing Field Reports</a><a href="time-entry-clock-in-out.html">Time Entry & Clock In/Out</a><a href="gps-tracking-for-crews.html">GPS Tracking for Crews</a><a href="daily-roll-call.html">Daily Roll Call</a></div></div>
+
+    <a href="../categories/field-operations.html" class="back-link">← Back to Field Operations</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Setting Price-Per-Sq-Ft Rates — YardQuoter Help Center</title>
+  <meta name="description" content="Configure per-industry pricing rates so the Quote Builder automatically calculates totals from your measurements."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>Setting Price-Per-Sq-Ft Rates</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Setting Price-Per-Sq-Ft Rates</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Setting Price-Per-Sq-Ft Rates</h2>
+<p>YardQuoter's pricing system is built around <strong>configurable rates by service type</strong>. Once you set your rates, the Quote Builder automatically multiplies your measured square footage (or linear footage) by your rate to produce an instant price estimate — no manual math required.</p>
+
+<h2>Where to Find Pricing Settings</h2>
+<p>Navigate to <strong>Settings → Pricing</strong> from the sidebar. You'll see a pricing card for each industry/service type your company has enabled. Each card contains fields for Base Rate and optional tier breakpoints.</p>
+
+<svg width='100%' viewBox='0 0 580 240' xmlns='http://www.w3.org/2000/svg' style='max-width:580px;display:block;margin:24px auto;'>
+  <rect width='580' height='240' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <text x='290' y='30' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#111827'>Settings → Pricing</text>
+  <!-- Card 1 -->
+  <rect x='20' y='45' width='165' height='90' rx='8' fill='white' stroke='#10B981' stroke-width='2'/>
+  <text x='102' y='67' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#111827'>Landscaping</text>
+  <text x='40' y='86' font-family='sans-serif' font-size='9' fill='#6B7280'>Rate (per sq ft)</text>
+  <rect x='40' y='92' width='125' height='20' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='52' y='106' font-family='sans-serif' font-size='10' fill='#111827'>$ 0.08</text>
+  <text x='40' y='128' font-family='sans-serif' font-size='9' fill='#10B981'>✓ Active</text>
+  <!-- Card 2 -->
+  <rect x='205' y='45' width='165' height='90' rx='8' fill='white' stroke='#6366F1' stroke-width='2'/>
+  <text x='287' y='67' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#111827'>Roofing</text>
+  <text x='225' y='86' font-family='sans-serif' font-size='9' fill='#6B7280'>Rate (per sq ft)</text>
+  <rect x='225' y='92' width='125' height='20' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='237' y='106' font-family='sans-serif' font-size='10' fill='#111827'>$ 4.50</text>
+  <text x='225' y='128' font-family='sans-serif' font-size='9' fill='#10B981'>✓ Active</text>
+  <!-- Card 3 -->
+  <rect x='390' y='45' width='165' height='90' rx='8' fill='white' stroke='#E5E7EB' stroke-width='1.5'/>
+  <text x='472' y='67' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#9CA3AF'>Fencing</text>
+  <text x='410' y='86' font-family='sans-serif' font-size='9' fill='#6B7280'>Rate (per lin ft)</text>
+  <rect x='410' y='92' width='125' height='20' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='422' y='106' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Not set</text>
+  <text x='410' y='128' font-family='sans-serif' font-size='9' fill='#EF4444'>⚠ Set rate to enable</text>
+  <!-- Formula -->
+  <rect x='20' y='155' width='540' height='65' rx='8' fill='#ECFDF5' stroke='#10B981' stroke-width='1.5'/>
+  <text x='290' y='178' text-anchor='middle' font-family='sans-serif' font-size='12' font-weight='700' fill='#065F46'>Quote Total Formula</text>
+  <text x='290' y='200' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#047857'>Measured Area (sq ft)  ×  Your Rate ($/sq ft)  =  Quote Total ($)</text>
+  <text x='290' y='216' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#6B7280'>Example: 2,500 sq ft  ×  $0.08  =  $200.00</text>
+</svg>
+
+<h2>Step-by-Step: Setting Your Rate</h2>
+
+<div class='step'>
+  <strong>Step 1 — Go to Settings → Pricing</strong>
+  <p>In the left sidebar, click <strong>Settings</strong> (gear icon at the bottom). On the Settings page, click the <strong>Pricing</strong> tab. You'll see a grid of service type cards, one for each industry your company offers.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Find the Service Type Card</strong>
+  <p>Each card displays the service name (e.g., Landscaping, Roofing, Fencing) and its current rate. Cards with no rate set are shown with a warning badge: "Set rate to enable automatic quoting."</p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Click Edit on the Card</strong>
+  <p>Click the <strong>Edit</strong> button (pencil icon) on the card. A rate configuration panel slides open showing the rate input fields for that service type.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Enter Your Base Rate</strong>
+  <p>In the <strong>Base Rate</strong> field, type your per-unit price. The unit label (per sq ft, per lin ft) is shown to the right of the field based on the service type:</p>
+  <ul>
+    <li>Area services (Landscaping, Sod, Roofing, Solar, Pool): rate per <strong>square foot</strong></li>
+    <li>Fencing: rate per <strong>linear foot</strong></li>
+    <li>Pest Control, Pool Cleaning: rate per <strong>sq ft</strong> or flat fee (configurable)</li>
+  </ul>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Set Minimum Job Price (Optional)</strong>
+  <p>Enter a <strong>Minimum Quote Total</strong> if your jobs have a floor price (e.g., no job below $150). When the calculated total falls below this value, the quote automatically displays the minimum instead.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 6 — Save the Rate</strong>
+  <p>Click <strong>Save Rate</strong>. The card updates to show the new rate and the status changes to "Active." The Quote Builder will now automatically calculate totals using this rate for all new quotes.</p>
+</div>
+
+<h2>Rate Examples by Industry</h2>
+<p>Rates vary widely by region, material costs, and competition. Here are typical starting ranges to reference:</p>
+<ul>
+  <li><strong>Landscaping:</strong> $0.06–$0.15 per sq ft (lawn maintenance)</li>
+  <li><strong>Sod Installation:</strong> $0.50–$0.90 per sq ft (installed)</li>
+  <li><strong>Roofing:</strong> $3.50–$6.00 per sq ft (asphalt shingle replacement)</li>
+  <li><strong>Solar Installation:</strong> $2.50–$4.00 per sq ft (panel footprint)</li>
+  <li><strong>Fencing:</strong> $15–$40 per linear foot (wood, chain link, vinyl)</li>
+  <li><strong>Pool Building:</strong> $50–$150 per sq ft (gunite/fiberglass)</li>
+  <li><strong>Pool Cleaning:</strong> $0.10–$0.25 per sq ft (monthly service)</li>
+  <li><strong>Pest Control:</strong> $0.05–$0.15 per sq ft (quarterly treatment)</li>
+</ul>
+
+<div class='warning-box'>
+  <strong>Important: Rates Are Starting Points</strong>
+  <p>Rates set in Settings are your default starting rates. You can always override the calculated total on a per-quote basis in Step 3 (Review) of the Quote Builder. This is useful for custom jobs, negotiated pricing, or jobs with unusual complexity.</p>
+</div>
+
+<div class='tip-box'>
+  <strong>Tip — Update Rates Seasonally</strong>
+  <p>Material and labor costs change. Review your rates at the start of each season and update them in Settings → Pricing so all new quotes reflect your current costs.</p>
+</div>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Confusing sq ft rates with lin ft rates:</strong> Make sure fencing rates are set per linear foot, not per square foot. The unit label is shown next to each field to help.</li>
+  <li><strong>Not setting a minimum:</strong> Without a minimum, a very small job (e.g., 100 sq ft of pest control) will generate an unusably low quote total. Set a reasonable minimum for each service.</li>
+  <li><strong>Setting the same rate for all industries:</strong> Each industry has different economics. Set rates individually rather than copying one rate across all service types.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I set different rates for different customers?</div><div class="faq-a"><p>Default rates apply to all quotes, but you can manually override the quote total in Step 3 (Review) of the Quote Builder for any individual quote. If you have tiered pricing (e.g., commercial vs. residential), set your standard residential rate as the default and adjust commercial quotes manually.</p></div></div><div class="faq-item"><div class="faq-q">Do rate changes affect existing quotes?</div><div class="faq-a"><p>No. Changing your rate in Settings only affects new quotes created after the change. Existing quotes retain the rate that was active when they were created. This ensures historical quote accuracy.</p></div></div><div class="faq-item"><div class="faq-q">Can I set hourly rates instead of per-square-foot rates?</div><div class="faq-a"><p>Currently, YardQuoter's automatic calculation is based on measured area or linear footage. For hourly-rate jobs, you can enter the total manually in the quote's price field during Step 3 (Review), overriding the automatic calculation.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

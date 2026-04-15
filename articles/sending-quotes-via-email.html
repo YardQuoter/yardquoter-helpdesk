@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sending Quotes to Customers via Email — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how YardQuoter sends branded quote emails to customers, what the customer sees, and how to track quote status."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>Sending Quotes to Customers via Email</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Sending Quotes to Customers via Email</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Sending Quotes to Customers via Email</h2>
+<p>Once you complete the 3-step Quote Builder process, YardQuoter sends a <strong>professional, branded email</strong> to your customer with a link to view their quote online. The email uses your company name and logo, giving customers a polished experience that builds trust in your business.</p>
+
+<h2>What Happens When You Click Send Quote</h2>
+
+<div class='step'>
+  <strong>Step 1 — Click Send Quote in Step 3 (Review)</strong>
+  <p>After reviewing your quote details in Step 3, click the green <strong>Send Quote</strong> button. A confirmation dialog appears: <em>"Send quote to [Customer Name] at [email address]?"</em> The recipient email is pulled from the customer's profile. Verify it's correct, then click <strong>Confirm Send</strong>.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Email is Sent Immediately</strong>
+  <p>YardQuoter sends the quote email within seconds. Your quote list shows the quote status change from "Draft" to "Sent" with a timestamp. A success banner appears at the top of the screen: <em>"Quote sent to [customer email]."</em></p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Customer Receives the Email</strong>
+  <p>The customer's inbox shows an email from your company name (not from a generic YardQuoter address). The subject line reads: <em>"Your [Service Type] Quote from [Company Name]."</em> The email contains your company logo, a summary of the quote, and a prominent <strong>View Your Quote</strong> button.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Customer Views the Quote Online</strong>
+  <p>Clicking <strong>View Your Quote</strong> opens a branded quote page in their browser. No login is required for the customer. The page shows the full quote details: service description, measurements, pricing, notes, expiration date, and options to accept or request changes.</p>
+</div>
+
+<svg width='100%' viewBox='0 0 580 200' xmlns='http://www.w3.org/2000/svg' style='max-width:580px;display:block;margin:24px auto;'>
+  <rect width='580' height='200' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- YardQuoter -->
+  <rect x='20' y='30' width='130' height='140' rx='8' fill='white' stroke='#10B981' stroke-width='2'/>
+  <text x='85' y='52' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='700' fill='#111827'>YardQuoter</text>
+  <rect x='35' y='58' width='100' height='12' rx='3' fill='#10B981'/>
+  <text x='85' y='68' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white'>Send Quote</text>
+  <text x='85' y='95' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#6B7280'>Status: Sent ✓</text>
+  <!-- Arrow 1 -->
+  <line x1='152' y1='100' x2='210' y2='100' stroke='#10B981' stroke-width='2'/>
+  <polygon points='207,95 217,100 207,105' fill='#10B981'/>
+  <!-- Email inbox -->
+  <rect x='218' y='55' width='145' height='90' rx='8' fill='white' stroke='#6366F1' stroke-width='1.5'/>
+  <text x='290' y='75' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='700' fill='#111827'>Customer Inbox</text>
+  <rect x='230' y='82' width='121' height='14' rx='3' fill='#EEF2FF'/>
+  <text x='290' y='92' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#4338CA'>Your Quote from Acme Lawn</text>
+  <text x='290' y='111' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#6B7280'>Hi Jane, here is your</text>
+  <text x='290' y='123' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#6B7280'>landscaping quote...</text>
+  <rect x='248' y='130' width='84' height='14' rx='4' fill='#10B981'/>
+  <text x='290' y='141' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white'>View Your Quote</text>
+  <!-- Arrow 2 -->
+  <line x1='365' y1='100' x2='420' y2='100' stroke='#6366F1' stroke-width='2'/>
+  <polygon points='417,95 427,100 417,105' fill='#6366F1'/>
+  <!-- Quote page -->
+  <rect x='428' y='40' width='130' height='120' rx='8' fill='white' stroke='#F59E0B' stroke-width='1.5'/>
+  <text x='493' y='60' text-anchor='middle' font-family='sans-serif' font-size='9' font-weight='700' fill='#111827'>Quote Page</text>
+  <text x='493' y='76' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#6B7280'>Landscaping Service</text>
+  <text x='493' y='92' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#6B7280'>Area: 2,500 sq ft</text>
+  <text x='493' y='107' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='700' fill='#111827'>Total: $200.00</text>
+  <rect x='443' y='118' width='100' height='14' rx='4' fill='#10B981'/>
+  <text x='493' y='129' text-anchor='middle' font-family='sans-serif' font-size='8' fill='white'>Accept Quote</text>
+  <rect x='443' y='136' width='100' height='14' rx='3' fill='#F3F4F6' stroke='#E5E7EB' stroke-width='1'/>
+  <text x='493' y='147' text-anchor='middle' font-family='sans-serif' font-size='8' fill='#374151'>Request Changes</text>
+</svg>
+
+<h2>The Branded Quote Email: What Customers See</h2>
+<p>The email your customer receives includes:</p>
+<ul>
+  <li><strong>Your company logo</strong> at the top (pulled from Settings → Company Profile)</li>
+  <li><strong>Personalized greeting:</strong> "Hi [Customer First Name],"</li>
+  <li><strong>Quote summary:</strong> service type, property address, estimated total</li>
+  <li><strong>View Your Quote button</strong> — links to the full quote page</li>
+  <li><strong>Your company contact information</strong> (phone, email, website)</li>
+  <li><strong>Quote expiration date</strong></li>
+</ul>
+
+<div class='tip-box'>
+  <strong>Tip — Make Sure Your Logo is Uploaded</strong>
+  <p>The quote email looks significantly more professional with your company logo. Go to Settings → Company Profile → Upload Logo before sending your first quote. Supported formats: PNG, JPG (recommended size: 300×100 px).</p>
+</div>
+
+<h2>Tracking Quote Status</h2>
+<p>After sending, you can track what happens with the quote from the <strong>Quote Builder</strong> page. Each quote shows a status badge:</p>
+<ul>
+  <li><strong>Draft</strong> — created but not sent</li>
+  <li><strong>Sent</strong> — emailed to customer, awaiting response</li>
+  <li><strong>Viewed</strong> — customer opened the quote page</li>
+  <li><strong>Accepted</strong> — customer clicked Accept Quote</li>
+  <li><strong>Declined</strong> — customer declined the quote</li>
+  <li><strong>Expired</strong> — quote passed the expiration date without a response</li>
+</ul>
+
+<h2>Resending a Quote</h2>
+<p>If a customer says they didn't receive the email (check their spam folder first), you can resend it. From the Quote Builder page, find the quote, click the three-dot menu (⋯), and select <strong>Resend Email</strong>. The same branded email is sent again to the same address.</p>
+
+<h2>Changing the Recipient Email</h2>
+<p>If you sent the quote to the wrong email address, you'll need to update the customer's email in their customer profile first (Customers → find customer → Edit), then return to the quote and use <strong>Resend Email</strong> which will pick up the updated address.</p>
+
+<div class='warning-box'>
+  <strong>Check Spam Filters</strong>
+  <p>Some customers' email providers may route automated emails to spam or promotions folders. If a customer reports not receiving their quote, ask them to check these folders and whitelist your company's sending domain.</p>
+</div>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>No company logo:</strong> Quote emails without a logo look generic. Upload your logo in Settings → Company Profile.</li>
+  <li><strong>Wrong customer email on file:</strong> Always verify the customer's email is current before sending. Bounced quote emails show as "Delivery Failed" in the quote status.</li>
+  <li><strong>Not following up:</strong> If a quote shows "Sent" or "Viewed" but no response after a few days, follow up by phone. YardQuoter tracks when the customer viewed the quote so you know they've seen it.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I send a quote to multiple email addresses?</div><div class="faq-a"><p>Currently, quotes are sent to the single email address on the customer's profile. To send to additional recipients, you can download the quote as a PDF (in Step 3, click Download PDF) and email it manually to other addresses.</p></div></div><div class="faq-item"><div class="faq-q">What happens when a customer clicks Accept Quote?</div><div class="faq-a"><p>When a customer clicks Accept Quote on their quote page, the quote status changes to 'Accepted' in your YardQuoter dashboard and you receive a notification. You can then convert the accepted quote into a contract or invoice directly from the quote detail page.</p></div></div><div class="faq-item"><div class="faq-q">Can I customize the email message that gets sent with the quote?</div><div class="faq-a"><p>You can customize the introductory message body in Settings → Email Templates → Quote Email. Changes apply to all future quote emails. The header and footer (including your logo and contact info) are styled by YardQuoter and update automatically when you change your company profile settings.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

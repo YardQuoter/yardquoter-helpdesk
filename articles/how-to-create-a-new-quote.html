@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How to Create a New Quote — YardQuoter Help Center</title>
+  <meta name="description" content="Start a new quote in the Quote Builder by selecting a customer and choosing your industry."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>How to Create a New Quote</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>How to Create a New Quote</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>How to Create a New Quote</h2>
+<p>The Quote Builder is YardQuoter's signature tool. It walks you through a 3-step process — configure, measure, and review — to produce an accurate, professional quote in minutes. This article covers how to initiate a new quote.</p>
+
+<h2>Who Can Create Quotes</h2>
+<p>Company Admins and Sales Reps can create quotes. Service Reps and Crew Managers do not have quote creation access.</p>
+
+<h2>Step-by-Step: Starting a New Quote</h2>
+
+<div class='step'>
+  <strong>Step 1 — Open Quote Builder</strong>
+  <p>Click <strong>Quote Builder</strong> in the left sidebar. You'll see the Quotes list — all previously created quotes in a table with columns for customer name, date, total amount, and status (Draft, Sent, Accepted, Declined).</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Click "+ New Quote"</strong>
+  <p>Click the green <strong>+ New Quote</strong> button in the top-right corner. The Quote Builder opens in a full-page 3-step wizard. Step 1 (Configure) is active by default.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Select or Add a Customer</strong>
+  <p>In the <strong>Customer</strong> field, start typing a customer's name or email. A dropdown shows matching customers from your Customers list. Click the correct customer to select them. Their address will auto-populate the property address field below.</p>
+  <p>If the customer doesn't exist yet, click <strong>+ Create New Customer</strong> in the dropdown. A quick-add form appears (Name + Email + Address) — fill it in and click Create. The new customer is saved and selected for this quote simultaneously.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Select Industry / Service Type</strong>
+  <p>Choose the service type for this quote from the <strong>Service Type</strong> dropdown. Available options are based on the industries you have enabled for your company. Common options: Landscaping, Roofing, Fencing, Sod Installation, Pest Control, Pool Building, Pool Cleaning, Solar Installation.</p>
+  <p>The service type selection determines which <strong>measurement tools</strong> appear in Step 2 (e.g., polygon tool for landscaping, polyline tool for fencing, pitch tool for roofing).</p>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Add a Quote Title (Optional)</strong>
+  <p>Enter a descriptive title for this quote, such as <em>"Front Yard Landscaping — Spring 2025"</em> or <em>"Full Roof Replacement"</em>. This title appears on the quote document and in your Quotes list, making it easier to identify quotes for the same customer.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 6 — Click "Next: Measure Property"</strong>
+  <p>Click the <strong>Next: Measure Property</strong> button at the bottom of the form. This advances you to Step 2, where the satellite map loads and measurement tools appear. The map will automatically center on the customer's address you selected.</p>
+</div>
+
+<svg width='100%' viewBox='0 0 580 80' xmlns='http://www.w3.org/2000/svg' style='max-width:580px;display:block;margin:24px auto;'>
+  <rect width='580' height='80' rx='10' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- Step 1 active -->
+  <circle cx='100' cy='35' r='18' fill='#10B981'/>
+  <text x='100' y='40' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='white'>1</text>
+  <text x='100' y='62' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='600' fill='#10B981'>Configure</text>
+  <line x1='118' y1='35' x2='222' y2='35' stroke='#D1D5DB' stroke-width='2' stroke-dasharray='5,3'/>
+  <!-- Step 2 -->
+  <circle cx='240' cy='35' r='18' fill='#E5E7EB'/>
+  <text x='240' y='40' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#9CA3AF'>2</text>
+  <text x='240' y='62' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Measure</text>
+  <line x1='258' y1='35' x2='362' y2='35' stroke='#D1D5DB' stroke-width='2' stroke-dasharray='5,3'/>
+  <!-- Step 3 -->
+  <circle cx='380' cy='35' r='18' fill='#E5E7EB'/>
+  <text x='380' y='40' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#9CA3AF'>3</text>
+  <text x='380' y='62' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Review &amp; Send</text>
+  <!-- Progress label -->
+  <text x='500' y='35' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>Step 1 of 3</text>
+  <text x='500' y='52' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#10B981'>Configure →</text>
+</svg>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Wrong service type:</strong> Selecting Fencing when you mean Landscaping will show the wrong measurement tools. You can go back to Step 1 to change it, but redoing the measurement is required.</li>
+  <li><strong>Creating duplicate quotes for the same customer:</strong> Before creating a new quote, check if a recent quote already exists for that customer. Multiple open drafts for the same job creates confusion.</li>
+  <li><strong>No customer selected:</strong> The quote must be linked to a customer. It cannot be saved or sent without a customer selected in Step 1.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I create a quote without a customer?</div><div class="faq-a"><p>No. Every quote must be linked to a customer record. If you are quoting someone who isn't in your system yet, use the '+ Create New Customer' option directly inside the Quote Builder on Step 1.</p></div></div><div class="faq-item"><div class="faq-q">Can I start a quote and save it as a draft without finishing all 3 steps?</div><div class="faq-a"><p>Yes. Click 'Save as Draft' at any step. The draft appears in your Quotes list with a 'Draft' status badge. You can return to complete and send it at any time by clicking the quote from the list.</p></div></div><div class="faq-item"><div class="faq-q">How many quotes can I create per customer?</div><div class="faq-a"><p>There is no limit. A single customer can have multiple quotes — for example, a separate quote for each service job. All quotes are linked to the customer profile and visible on their profile's Quotes tab.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-yard-square-footage.html">Measuring Yard Square Footage (Satellite View)</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a><a href="measuring-fence-perimeter.html">Measuring Fence Perimeter (Linear Feet)</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Editing & Deleting Routes — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to modify an existing route's details — including name, date, and crew — and how to permanently delete a route that is no longer needed."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/route-planning.html">Route Planning</a>
+      <span class="sep">›</span>
+      <span>Editing & Deleting Routes</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Editing & Deleting Routes</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Route Planning</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Editing &amp; Deleting Routes</h2><p>Route plans sometimes need to change &mdash; crews get reassigned, service dates shift, or a route is created by mistake. YardQuoter lets you edit route details and delete routes that are no longer needed.</p><h2>Editing a Route</h2><div class="step"><strong>Step 1 &mdash; Open the Route</strong><p>Navigate to <strong>Route Planner</strong> in the left sidebar. Find the route in the list and click it to open the route detail page.</p></div><div class="step"><strong>Step 2 &mdash; Click Edit</strong><p>Click the <strong>Edit</strong> button in the top-right area of the route detail page. The route edit form opens with the route name, date, and crew pre-filled from the existing values.</p></div><div class="step"><strong>Step 3 &mdash; Make Your Changes</strong><p>You can change any of the following fields:</p><ul><li><strong>Route Name</strong> &mdash; rename the route to reflect a change in scope or crew</li><li><strong>Date</strong> &mdash; move the route to a different service date (e.g., if weather causes rescheduling)</li><li><strong>Crew</strong> &mdash; reassign to a different crew</li></ul><p>To modify the stops themselves (add, remove, or reorder), close the edit form and use the stop management features on the route detail page instead.</p></div><div class="step"><strong>Step 4 &mdash; Save Changes</strong><p>Click <strong>Save Route</strong>. The route detail page updates with the new information. If the crew was changed, a notification goes out to the newly assigned crew manager.</p></div><div class="tip-box"><strong>Date Changes:</strong> If you change the route date, the route will move to the new date in the Routes list. Ensure the crew is available on the new date and notify them of the change.</div><h2>Deleting a Route</h2><div class="step"><strong>Step 1 &mdash; Open the Route Detail Page</strong><p>Navigate to the route you want to delete in <strong>Route Planner</strong> and click to open it.</p></div><div class="step"><strong>Step 2 &mdash; Click Delete Route</strong><p>Click the <strong>Delete</strong> button, which may appear as a trash can icon or in a More Actions dropdown menu. A confirmation dialog appears asking you to confirm the deletion.</p></div><div class="step"><strong>Step 3 &mdash; Confirm Deletion</strong><p>Read the confirmation message &mdash; it will state that deleting the route will remove all stops associated with it. Click <strong>Delete Route</strong> to permanently remove it. The route is deleted and you are returned to the Routes list.</p></div><div class="warning-box"><strong>Deletion Is Permanent:</strong> Deleting a route also deletes all its stops. This action cannot be undone. If a route might be needed in the future, consider editing the date to push it forward rather than deleting it.</div><h2>When to Edit vs. Delete</h2><table><thead><tr><th>Situation</th><th>Recommended Action</th></tr></thead><tbody><tr><td>Wrong crew assigned</td><td>Edit &mdash; change the crew field</td></tr><tr><td>Route date shifted due to weather</td><td>Edit &mdash; update the date</td></tr><tr><td>Route name needs clarification</td><td>Edit &mdash; rename the route</td></tr><tr><td>Route was created by mistake</td><td>Delete</td></tr><tr><td>Route is cancelled and won't be rescheduled</td><td>Delete</td></tr></tbody></table><h2>Common Mistakes to Avoid</h2><ul><li><strong>Deleting a route that's in progress:</strong> If a crew is actively working a route, deleting it removes their stop list mid-day. Confirm the crew has completed or been notified before deleting an active route.</li><li><strong>Not notifying affected crews:</strong> Both edits and deletions should be communicated directly to crew managers, especially for same-day or next-day routes.</li><li><strong>Editing the date without checking crew availability:</strong> Moving a route to a new date when the crew is not available on that date creates a scheduling conflict.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I restore a deleted route?</div><div class="faq-a"><p>No. Route deletion is permanent and cannot be undone. If you delete a route by mistake, you will need to recreate it manually and re-add all stops.</p></div></div><div class="faq-item"><div class="faq-q">Can I copy a route to use as a template for the next week?</div><div class="faq-a"><p>Route duplication is not currently supported. You must create a new route and add stops manually each week. A copy feature is planned for a future update.</p></div></div><div class="faq-item"><div class="faq-q">Will deleting a route affect the customer records linked to its stops?</div><div class="faq-a"><p>No. Deleting a route removes the route and its stops from the route planner, but does not affect customer records. Customer data remains intact.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-route.html">How to Create a Route</a><a href="how-to-add-stops-to-route.html">How to Add Stops to a Route</a><a href="optimizing-route-order.html">Optimizing Route Order</a><a href="assigning-routes-to-crews.html">Assigning Routes to Crews</a></div></div>
+
+    <a href="../categories/route-planning.html" class="back-link">← Back to Route Planning</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

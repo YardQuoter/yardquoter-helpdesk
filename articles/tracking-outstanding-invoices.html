@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tracking Outstanding Invoices — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to identify unpaid and overdue invoices in YardQuoter using filters and status indicators, so you can follow up on outstanding balances efficiently."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/billing-payments.html">Billing & Payments</a>
+      <span class="sep">›</span>
+      <span>Tracking Outstanding Invoices</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Tracking Outstanding Invoices</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Billing & Payments</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Tracking Outstanding Invoices</h2><p>Staying on top of unpaid invoices is critical for maintaining healthy cash flow. YardQuoter's Invoices page provides filtering tools and status indicators that make it easy to identify which customers owe money and how overdue their balances are.</p><h2>Invoice Status Types</h2><p>Every invoice in YardQuoter carries one of the following statuses:</p><ul><li><strong>Unpaid</strong> (red badge) &mdash; Invoice has been created and possibly sent; no payment has been recorded. Due date may still be in the future.</li><li><strong>Partially Paid</strong> (yellow badge) &mdash; A partial payment has been recorded; a balance remains.</li><li><strong>Overdue</strong> (dark red/orange badge) &mdash; The due date has passed and the invoice is not fully paid.</li><li><strong>Paid</strong> (green badge) &mdash; Full payment has been recorded; invoice is settled.</li></ul><div class="tip-box"><strong>Overdue Detection:</strong> YardQuoter automatically marks invoices as Overdue once the due date passes and payment has not been recorded. You do not need to manually update this status.</div><h2>Filtering for Outstanding Invoices</h2><div class="step"><strong>Step 1 &mdash; Go to the Invoices Page</strong><p>Click <strong>Invoices</strong> in the left sidebar. The full invoices list appears with all statuses mixed together by default.</p></div><div class="step"><strong>Step 2 &mdash; Use the Status Filter</strong><p>At the top of the invoices list, locate the <strong>Status</strong> filter dropdown. Click it and select:</p><ul><li><strong>Unpaid</strong> &mdash; to see all invoices with no payment recorded</li><li><strong>Overdue</strong> &mdash; to see only invoices past their due date</li><li><strong>Partially Paid</strong> &mdash; to see invoices with remaining balances</li></ul><p>To see all outstanding invoices at once, you may need to run separate filters for each status.</p></div><div class="step"><strong>Step 3 &mdash; Sort by Due Date</strong><p>Click the <strong>Due Date</strong> column header to sort invoices with the oldest due dates at the top. This immediately surfaces the most overdue invoices so you can prioritize follow-up.</p></div><div class="step"><strong>Step 4 &mdash; Review Individual Invoices</strong><p>Click any invoice row to open the detail page. The detail page shows the full invoice, the amount owed, the due date, any partial payments already applied, and the remaining balance. You can resend the invoice or record a payment directly from this page.</p></div><h2>Following Up on Overdue Invoices</h2><p>When you find overdue invoices, here are your options directly from the invoice detail page:</p><ol><li><strong>Resend the Invoice</strong> &mdash; Click Resend Invoice to send another email reminder to the customer</li><li><strong>Copy Invoice Link</strong> &mdash; Share a direct link to the invoice via text, phone, or another channel</li><li><strong>Add a Note</strong> &mdash; Edit the invoice to add a note about the overdue status or updated payment instructions</li><li><strong>Record Partial Payment</strong> &mdash; If the customer has made a partial payment, record it immediately to keep balances accurate</li></ol><div class="warning-box"><strong>No Automatic Reminders:</strong> YardQuoter does not send automatic overdue reminders to customers. You must manually resend invoices or contact customers directly when invoices become overdue. Build this into your weekly workflow.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Not setting due dates:</strong> Without a due date, invoices never become Overdue &mdash; they stay Unpaid indefinitely. Always set a due date when creating invoices.</li><li><strong>Ignoring partial payments:</strong> If a customer paid part of an invoice outside the system, record it immediately. Unrecorded partial payments make balances look larger than they are.</li><li><strong>Letting overdue invoices age:</strong> Check the Overdue filter at least once a week and reach out to customers promptly. The longer an invoice ages, the harder it becomes to collect.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Is there a summary of total outstanding amounts owed?</div><div class="faq-a"><p>The Dashboard provides an overview of key billing metrics, including total outstanding invoice balances. Navigate to the Dashboard to see a high-level financial summary.</p></div></div><div class="faq-item"><div class="faq-q">Can I export a list of overdue invoices to a spreadsheet?</div><div class="faq-a"><p>Export functionality for invoices is not currently available. You can view and work with overdue invoices within the Invoices page using the status filter.</p></div></div><div class="faq-item"><div class="faq-q">Can a customer see their invoice status online?</div><div class="faq-a"><p>Customers can view their invoice via the View Invoice link sent in the invoice email. The page shows the invoice details and the amount due, but does not include the internal status badge used in your YardQuoter dashboard.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-an-invoice.html">How to Create an Invoice</a><a href="sending-invoices-to-customers.html">Sending Invoices to Customers</a><a href="recording-a-payment.html">Recording a Payment</a><a href="payment-receipt-emails.html">Payment Receipt Emails</a></div></div>
+
+    <a href="../categories/billing-payments.html" class="back-link">← Back to Billing & Payments</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

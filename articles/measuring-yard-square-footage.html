@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Measuring Yard Square Footage (Satellite View) — YardQuoter Help Center</title>
+  <meta name="description" content="Use the polygon drawing tool on the satellite map to measure yard area in square feet."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/quoting-measurement.html">Quoting & Measurement</a>
+      <span class="sep">›</span>
+      <span>Measuring Yard Square Footage (Satellite View)</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Measuring Yard Square Footage (Satellite View)</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Quoting & Measurement</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Measuring Yard Square Footage</h2>
+<p>For landscaping, sod, and pest control quotes, YardQuoter calculates pricing based on the square footage of the yard. The polygon drawing tool lets you trace the exact boundaries of the area to be serviced directly on the satellite map, giving you an accurate measurement without tape measures or manual calculations.</p>
+
+<h2>Before You Begin</h2>
+<p>Ensure you're in <strong>Step 2 (Measure Property)</strong> of the Quote Builder, and that:</p>
+<ul>
+  <li>The service type is set to a square-footage-based service (Landscaping, Sod, Pest Control)</li>
+  <li>The satellite map is centered on the correct property (use GPS Auto-Locate if needed)</li>
+</ul>
+
+<h2>Step-by-Step: Drawing a Yard Polygon</h2>
+
+<div class='step'>
+  <strong>Step 1 — Select the Polygon Tool</strong>
+  <p>In the toolbar on the left side of the satellite map, click the <strong>Polygon</strong> tool (a pentagon shape icon). The cursor changes to a crosshair to indicate drawing mode is active. A yellow tooltip appears: <em>"Click to place corners. Double-click to close shape."</em></p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Click Your First Corner</strong>
+  <p>Click anywhere on the property boundary to place your first point. A blue dot appears at that location. This is the starting vertex of your polygon.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Continue Placing Points Around the Perimeter</strong>
+  <p>Move your cursor to the next corner of the area and click. A blue line connects the dots as you go. Continue clicking around the perimeter of the yard, following the property boundary. For curved areas, place more points close together to approximate the curve.</p>
+</div>
+
+<svg width='100%' viewBox='0 0 560 200' xmlns='http://www.w3.org/2000/svg' style='max-width:560px;display:block;margin:24px auto;'>
+  <rect width='560' height='200' rx='10' fill='#6EE7B7' opacity='0.3'/>
+  <rect width='560' height='200' rx='10' fill='none' stroke='#E5E7EB' stroke-width='1.5'/>
+  <!-- Polygon fill -->
+  <polygon points='120,40 420,40 450,140 300,170 100,160' fill='#10B981' opacity='0.3' stroke='#10B981' stroke-width='2'/>
+  <!-- Vertices -->
+  <circle cx='120' cy='40' r='6' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <text x='110' y='28' font-family='sans-serif' font-size='9' fill='#111827'>Point 1</text>
+  <circle cx='420' cy='40' r='6' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <text x='422' y='35' font-family='sans-serif' font-size='9' fill='#111827'>Point 2</text>
+  <circle cx='450' cy='140' r='6' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <text x='455' y='145' font-family='sans-serif' font-size='9' fill='#111827'>Point 3</text>
+  <circle cx='300' cy='170' r='6' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <text x='305' y='180' font-family='sans-serif' font-size='9' fill='#111827'>Point 4</text>
+  <circle cx='100' cy='160' r='6' fill='#3B82F6' stroke='white' stroke-width='2'/>
+  <text x='50' y='160' font-family='sans-serif' font-size='9' fill='#111827'>Point 5</text>
+  <!-- Area label -->
+  <rect x='220' y='85' width='120' height='32' rx='5' fill='white' opacity='0.9'/>
+  <text x='280' y='103' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='#10B981'>2,847 sq ft</text>
+  <text x='280' y='114' text-anchor='middle' font-family='sans-serif' font-size='9' fill='#6B7280'>Auto-calculated</text>
+</svg>
+
+<div class='step'>
+  <strong>Step 4 — Close the Polygon</strong>
+  <p>When you've placed your last corner, <strong>double-click</strong> your final point, or click the first point you placed (a green halo appears around it when your cursor is close enough to snap to it). The polygon closes and turns green with a semi-transparent fill.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Read the Auto-Calculated Area</strong>
+  <p>As soon as the polygon closes, YardQuoter automatically calculates and displays the area inside the shape. The result appears in two places:</p>
+  <ul>
+    <li>A label in the center of the polygon on the map (e.g., <strong>2,847 sq ft</strong>)</li>
+    <li>In the Measurement panel on the right side of the screen, showing the total and per-zone breakdown</li>
+  </ul>
+</div>
+
+<h2>Drawing Multiple Zones</h2>
+<p>If the property has multiple separate areas (e.g., front yard + back yard), draw a separate polygon for each. Each zone gets its own area label. YardQuoter adds all zones together for the total square footage used to calculate your quote price.</p>
+
+<h2>Editing a Polygon</h2>
+<ul>
+  <li><strong>Move a point:</strong> Click and drag any existing vertex to adjust it</li>
+  <li><strong>Add a point:</strong> Click on any line segment of the polygon to insert a new vertex</li>
+  <li><strong>Delete the polygon:</strong> Click the polygon, then click the trash icon in the toolbar</li>
+</ul>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> Zoom in as much as possible on the satellite imagery before drawing. The more zoomed in you are, the more precise your polygon points will be. Use the scroll wheel or pinch gesture to zoom.
+</div>
+
+<div class='warning-box'>
+  <strong>Accuracy Note:</strong> Satellite imagery measurements are estimates. Actual property dimensions may vary slightly from satellite data. For high-value jobs, verify measurements on-site with a physical measuring tool.
+</div>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">How accurate is the satellite measurement?</div><div class="faq-a"><p>YardQuoter's satellite measurements are typically accurate to within 1-3% of actual ground measurements. For most quoting purposes this is sufficient. For precise projects (sod installation, pavers), we recommend confirming the satellite measurement against an on-site measurement before finalizing the contract.</p></div></div><div class="faq-item"><div class="faq-q">Can I undo a point I just placed while drawing?</div><div class="faq-a"><p>Yes. Press Ctrl+Z (Windows) or Cmd+Z (Mac) to remove the last placed point while in drawing mode. You can undo multiple points this way until you return to the start.</p></div></div><div class="faq-item"><div class="faq-q">What's the maximum number of zones I can draw for one quote?</div><div class="faq-a"><p>There is no limit on the number of measurement zones per quote. Each zone is tracked independently and all areas are summed for the total. Large commercial properties with many zones remain manageable.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-new-quote.html">How to Create a New Quote</a><a href="using-gps-auto-locate.html">Using GPS Auto-Locate for Properties</a><a href="measuring-roof-square-footage.html">Measuring Roof Square Footage</a><a href="measuring-fence-perimeter.html">Measuring Fence Perimeter (Linear Feet)</a></div></div>
+
+    <a href="../categories/quoting-measurement.html" class="back-link">← Back to Quoting & Measurement</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

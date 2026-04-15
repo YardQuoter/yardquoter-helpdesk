@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Receipt Emails — YardQuoter Help Center</title>
+  <meta name="description" content="Learn about the automatic payment receipt emails YardQuoter sends to customers when a payment is recorded, including what's included in the receipt and how to resend it."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/billing-payments.html">Billing & Payments</a>
+      <span class="sep">›</span>
+      <span>Payment Receipt Emails</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Payment Receipt Emails</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Billing & Payments</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Payment Receipt Emails</h2><p>Every time you record a payment in YardQuoter, the system automatically sends a payment receipt email to the customer. This provides customers with immediate confirmation that their payment was received and gives them a record for their files.</p><h2>What Triggers a Receipt Email</h2><p>A receipt email is sent automatically when:</p><ul><li>You record a payment using <strong>Payments &rarr; New Payment</strong></li><li>A payment is applied to a specific invoice</li></ul><p>The email is sent to the email address on the customer's record at the moment the payment is saved.</p><div class="tip-box"><strong>Automatic:</strong> You do not need to do anything to trigger the receipt email &mdash; it is sent automatically every time a payment is recorded. There is no option to suppress it on a per-payment basis.</div><h2>What the Receipt Email Contains</h2><p>The customer receives an email with:</p><ul><li><strong>Subject:</strong> <em>Payment Received &mdash; [Your Company Name]</em></li><li>Your company name prominently displayed</li><li><strong>Receipt Date</strong> &mdash; the date the payment was recorded</li><li><strong>Payment Amount</strong> &mdash; the exact amount recorded</li><li><strong>Payment Method</strong> &mdash; e.g., Cash, Check, Card</li><li><strong>Invoice Reference</strong> &mdash; the invoice number the payment was applied to</li><li><strong>Invoice Balance</strong> &mdash; remaining balance if partial, or Paid in Full if fully settled</li><li>Any notes or reference number you added when recording the payment</li><li>Your company contact information</li></ul><h2>Full vs. Partial Payment Receipts</h2><p>The receipt email content adapts based on whether the payment was full or partial:</p><ul><li><strong>Full Payment:</strong> The receipt prominently states Invoice Paid in Full and shows $0.00 remaining balance. The customer understands no further payment is needed.</li><li><strong>Partial Payment:</strong> The receipt shows the amount paid, the original invoice total, and the outstanding balance remaining. This serves as a reminder of what is still owed.</li></ul><div class="tip-box"><strong>Partial Payments:</strong> Customers who receive a partial payment receipt will see the remaining balance clearly. This can help prompt them to pay the remainder without you needing to send a separate reminder.</div><h2>Resending a Receipt</h2><p>If a customer says they didn't receive their receipt:</p><ol><li>Navigate to <strong>Payments</strong> in the sidebar</li><li>Find the payment in the list and click to open the payment detail page</li><li>Click the <strong>Resend Receipt</strong> button</li><li>A new receipt email is delivered to the customer immediately</li></ol><div class="warning-box"><strong>Email Address Accuracy:</strong> Receipts are sent to the email on the customer record. If a customer isn't receiving receipts, verify their email address in the customer profile. Correcting the email and resending will fix delivery issues going forward.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Recording a payment for the wrong customer:</strong> An incorrect receipt can confuse a customer or alert them to someone else's payment information. Double-check the customer selection before saving any payment.</li><li><strong>Not updating outdated email addresses:</strong> If a customer's email has changed, update it in their customer record before recording any payment so they receive the receipt.</li><li><strong>Assuming no email means no receipt needed:</strong> If a customer has no email address on file, no receipt is sent. Ensure all customers have a valid email in their record for proper record-keeping.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I customize the receipt email template?</div><div class="faq-a"><p>Receipt email customization is not currently available. The email uses a standard template with your company name and the payment details. Custom branding options may be introduced in future updates.</p></div></div><div class="faq-item"><div class="faq-q">Can I disable automatic receipt emails?</div><div class="faq-a"><p>Receipt emails are sent automatically on every payment recording and cannot be disabled at this time. This ensures customers always receive confirmation of their payments.</p></div></div><div class="faq-item"><div class="faq-q">Do receipt emails include a PDF attachment?</div><div class="faq-a"><p>Currently, receipt emails are sent as formatted HTML emails without a PDF attachment. The customer can print the email or use the View Invoice link if they need a PDF record.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-an-invoice.html">How to Create an Invoice</a><a href="sending-invoices-to-customers.html">Sending Invoices to Customers</a><a href="recording-a-payment.html">Recording a Payment</a><a href="tracking-outstanding-invoices.html">Tracking Outstanding Invoices</a></div></div>
+
+    <a href="../categories/billing-payments.html" class="back-link">← Back to Billing & Payments</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

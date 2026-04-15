@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creating Your Account — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to create your YardQuoter account and get started in minutes."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/getting-started.html">Getting Started</a>
+      <span class="sep">›</span>
+      <span>Creating Your Account</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Creating Your Account</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Getting Started</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class='article-content'>
+<h2>Creating Your YardQuoter Account</h2>
+<p>Getting started with YardQuoter takes just a few minutes. This guide walks you through every step of the registration process, from filling out your details to verifying your email and landing on your dashboard for the first time.</p>
+
+<svg width='100%' viewBox='0 0 600 200' xmlns='http://www.w3.org/2000/svg' style='max-width:600px;display:block;margin:24px auto;'>
+  <rect width='600' height='200' rx='12' fill='#F9FAFB' stroke='#E5E7EB' stroke-width='1.5'/>
+  <rect x='200' y='30' width='200' height='140' rx='8' fill='white' stroke='#10B981' stroke-width='2'/>
+  <text x='300' y='58' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='#111827'>Create Account</text>
+  <rect x='220' y='68' width='160' height='22' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='300' y='83' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Email address</text>
+  <rect x='220' y='98' width='160' height='22' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='300' y='113' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Password</text>
+  <rect x='220' y='128' width='160' height='22' rx='4' fill='#F3F4F6' stroke='#D1D5DB' stroke-width='1'/>
+  <text x='300' y='143' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#9CA3AF'>Confirm Password</text>
+  <rect x='220' y='158' width='160' height='26' rx='5' fill='#10B981'/>
+  <text x='300' y='175' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='600' fill='white'>Create Account</text>
+  <text x='80' y='105' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>1. Enter</text>
+  <text x='80' y='120' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>details</text>
+  <line x1='130' y1='110' x2='195' y2='110' stroke='#10B981' stroke-width='1.5' stroke-dasharray='4,3'/>
+  <text x='520' y='100' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>2. Verify</text>
+  <text x='520' y='115' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>email</text>
+  <text x='520' y='130' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#6B7280'>→ Dashboard</text>
+  <line x1='405' y1='110' x2='470' y2='110' stroke='#10B981' stroke-width='1.5' stroke-dasharray='4,3'/>
+</svg>
+
+<h2>Step-by-Step Registration</h2>
+
+<div class='step'>
+  <strong>Step 1 — Navigate to the Sign-Up Page</strong>
+  <p>Open your browser and go to <strong>app.yardquoter.com</strong>. On the login screen, click the <strong>"Create Account"</strong> link below the login button. You'll see a clean registration form with three fields.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 2 — Enter Your Email Address</strong>
+  <p>Type your business email address in the <strong>Email</strong> field. YardQuoter will use this email for login, account verification, and important notifications. Use an email you check regularly — preferably your business address rather than a personal one.</p>
+</div>
+
+<div class='tip-box'>
+  <strong>Tip:</strong> Using a business email (e.g., you@yourcompany.com) makes it easier for team members to recognize who sent quotes and contracts on your behalf.
+</div>
+
+<div class='step'>
+  <strong>Step 3 — Set a Secure Password</strong>
+  <p>Enter a password in the <strong>Password</strong> field. YardQuoter requires passwords to be at least 8 characters and include a mix of letters and numbers. A strength indicator below the field will show <span style='color:#10B981;font-weight:600;'>Weak</span>, <span style='color:#F59E0B;font-weight:600;'>Fair</span>, or <span style='color:#10B981;font-weight:600;'>Strong</span> as you type.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 4 — Confirm Your Password</strong>
+  <p>Re-enter the same password in the <strong>Confirm Password</strong> field. If the two passwords don't match, the field border will turn red and the form will not submit until they match.</p>
+</div>
+
+<div class='step'>
+  <strong>Step 5 — Click "Create Account"</strong>
+  <p>Click the green <strong>Create Account</strong> button. You'll see a brief loading spinner, then a confirmation screen that says <em>"Check your inbox! We've sent a verification email to [your address]."</em></p>
+</div>
+
+<div class='step'>
+  <strong>Step 6 — Verify Your Email</strong>
+  <p>Open your email inbox and look for an email from <strong>noreply@yardquoter.com</strong> with the subject line <em>"Verify your YardQuoter account"</em>. Click the green <strong>Verify Email</strong> button inside the email. This link is valid for 24 hours.</p>
+</div>
+
+<div class='warning-box'>
+  <strong>Didn't receive the email?</strong> Check your spam or junk folder first. If it's not there after 5 minutes, return to the app and click <strong>"Resend verification email"</strong> on the confirmation screen.
+</div>
+
+<div class='step'>
+  <strong>Step 7 — Complete Company Onboarding</strong>
+  <p>After verifying your email, you'll be automatically redirected to the <strong>Company Onboarding Wizard</strong>. This is a one-time setup where you'll add your company name, select your industry, and set your service location. See <a href='/help/company-onboarding-walkthrough'>Company Onboarding Walkthrough</a> for full details.</p>
+</div>
+
+<h2>What Happens After You Sign Up</h2>
+<p>Once your account is created and email is verified, YardQuoter:</p>
+<ul>
+  <li>Creates a new company workspace tied to your account</li>
+  <li>Assigns you the <strong>Company Admin</strong> role automatically</li>
+  <li>Sends a welcome email with quick-start tips</li>
+  <li>Redirects you to the onboarding wizard to complete setup</li>
+</ul>
+
+<h2>Common Mistakes to Avoid</h2>
+<ul>
+  <li><strong>Using a shared email:</strong> Don't use info@ or a shared inbox — this is your personal login credential.</li>
+  <li><strong>Forgetting to verify:</strong> The app will prompt you to verify before you can access core features.</li>
+  <li><strong>Weak passwords:</strong> Avoid simple passwords like your company name or "password123" — these put customer data at risk.</li>
+</ul>
+</div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">Can I sign up without a company name?</div><div class="faq-a"><p>You can create your account without a company name on the registration form, but you will be prompted to enter your company details during the onboarding wizard immediately after email verification. You cannot skip this step.</p></div></div><div class="faq-item"><div class="faq-q">What if I already have an account and someone invited me?</div><div class="faq-a"><p>If you received an invitation email from a team member, click the 'Accept Invitation' button in that email instead of creating a new account. This will link you to their company workspace with the assigned role.</p></div></div><div class="faq-item"><div class="faq-q">Can I change my email address after signing up?</div><div class="faq-a"><p>Yes. Go to Settings → Profile and update your email address. A verification email will be sent to the new address, which you must confirm before the change takes effect.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="company-onboarding-walkthrough.html">Company Onboarding Walkthrough</a><a href="understanding-your-dashboard.html">Understanding Your Dashboard</a><a href="navigating-the-sidebar-menu.html">Navigating the Sidebar Menu</a><a href="setting-up-your-company-profile.html">Setting Up Your Company Profile</a></div></div>
+
+    <a href="../categories/getting-started.html" class="back-link">← Back to Getting Started</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

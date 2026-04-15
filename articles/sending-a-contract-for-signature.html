@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sending a Contract for Signature — YardQuoter Help Center</title>
+  <meta name="description" content="Learn how to send a saved contract to your customer via email so they can review and sign it electronically through YardQuoter's built-in e-signature system."/>
+  <link rel="preconnect" href="https://api.fontshare.com"/>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&amp;f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../shared.css"/>
+  <style>
+    .article-page { max-width: 820px; margin: 0 auto; padding: 2rem; }
+    .article-breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #6B7280; margin-bottom: 2rem; }
+    .article-breadcrumb a { color: #10B981; text-decoration: none; }
+    .article-breadcrumb a:hover { text-decoration: underline; }
+    .article-breadcrumb .sep { color: #D1D5DB; }
+    .article-header { margin-bottom: 2.5rem; }
+    .article-header h1 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .article-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #9CA3AF; }
+    .article-meta .cat-badge {
+      background: rgba(16,185,129,0.1);
+      color: #10B981;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .article-body {
+      font-family: 'Satoshi', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: #374151;
+    }
+    .article-body h2 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #111827;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .article-body h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1F2937;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .article-body ol, .article-body ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .article-body li { margin-bottom: 0.5rem; }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .tip-box {
+      background: rgba(16,185,129,0.06);
+      border-left: 3px solid #10B981;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #065F46;
+    }
+    .article-body .tip-box::before { content: '💡 Tip: '; font-weight: 700; }
+    .article-body .warning-box {
+      background: rgba(245,158,11,0.07);
+      border-left: 3px solid #F59E0B;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      color: #92400E;
+    }
+    .article-body .warning-box::before { content: '⚠️ Important: '; font-weight: 700; }
+    .article-body .step {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .article-body strong { color: #111827; }
+    .article-body code {
+      background: #F3F4F6;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .article-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+    }
+    .article-body th {
+      background: #F9FAFB;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 1rem;
+      border-bottom: 2px solid #E5E7EB;
+      color: #111827;
+    }
+    .article-body td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    /* FAQ Section */
+    .article-faq { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #E5E7EB; }
+    .article-faq h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111827; margin-bottom: 1.25rem; }
+    .faq-item { border: 1px solid #E5E7EB; border-radius: 10px; margin-bottom: 0.65rem; overflow: hidden; }
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 600;
+      color: #111827;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAFAFA;
+      font-size: 0.9rem;
+    }
+    .faq-q:hover { background: #F3F4F6; }
+    .faq-q::after { content: '+'; font-size: 1.2rem; color: #9CA3AF; transition: transform 0.2s; }
+    .faq-item.open .faq-q::after { content: '−'; }
+    .faq-a {
+      padding: 0 1.25rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      font-size: 0.88rem;
+      color: #4B5563;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 1.25rem 1rem; }
+    /* Related articles */
+    .related-articles {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #E5E7EB;
+    }
+    .related-articles h3 {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 1rem;
+    }
+    .related-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .related-list a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #111827;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .related-list a:hover { border-color: #10B981; }
+    .related-list a::before { content: '📄'; font-size: 0.9rem; }
+    /* Back to top */
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #10B981; font-weight: 600; font-size: 0.88rem; text-decoration: none; margin-top: 2rem; }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <nav class="top-nav" style="background:#111827;padding:0.9rem 2rem;display:flex;align-items:center;justify-content:space-between;">
+    <a href="../index.html" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;">
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#10B981"/><path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/></svg>
+      <span style="color:white;font-family:'Cabinet Grotesk',sans-serif;font-weight:700;font-size:1rem;">Help Center</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.6);font-size:0.82rem;text-decoration:none;">All Topics</a>
+      <a href="https://app.yardquoter.com" style="color:#10B981;font-size:0.82rem;font-weight:600;text-decoration:none;">Back to App →</a>
+    </div>
+  </nav>
+
+  <main class="article-page">
+    <!-- Breadcrumb -->
+    <div class="article-breadcrumb">
+      <a href="../index.html">Help Center</a>
+      <span class="sep">›</span>
+      <a href="../categories/contracts-signatures.html">Contracts & E-Signatures</a>
+      <span class="sep">›</span>
+      <span>Sending a Contract for Signature</span>
+    </div>
+
+    <!-- Header -->
+    <div class="article-header">
+      <h1>Sending a Contract for Signature</h1>
+      <div class="article-meta">
+        <span class="cat-badge">Contracts & E-Signatures</span>
+        <span>Last updated: April 2026</span>
+      </div>
+    </div>
+
+    <!-- Article Content -->
+    <div class="article-body">
+      <div class="article-content"><h2>Sending a Contract for Signature</h2><p>Once a contract is saved in Draft status, the next step is to send it to your customer for electronic signature. YardQuoter sends an email to the customer with a secure link to review and sign the contract &mdash; no account or login is required on the customer's end.</p><div class="tip-box"><strong>Prerequisite:</strong> The contract must be in <strong>Draft</strong> status. Contracts that have already been sent or signed cannot be re-sent through the normal flow. If you need to resend, see the tip below.</div><h2>Step-by-Step Instructions</h2><div class="step"><strong>Step 1 &mdash; Open the Contract</strong><p>Navigate to <strong>Contracts</strong> in the left sidebar. Find the contract you want to send in the list and click on the contract row or the contract ID to open the contract detail page.</p></div><div class="step"><strong>Step 2 &mdash; Click Send for Signature</strong><p>On the contract detail page, locate the <strong>Send for Signature</strong> button in the top-right action area (green button). Click it. A confirmation dialog appears asking you to confirm the customer's email address before sending.</p></div><div class="step"><strong>Step 3 &mdash; Confirm Customer Email</strong><p>The dialog shows the email address pulled from the customer record. If the address is correct, click <strong>Confirm &amp; Send</strong>. If you need to correct the email, click Cancel, go back to the customer record to update the email, and then return to the contract to send it.</p></div><div class="step"><strong>Step 4 &mdash; Contract Status Updates to Sent</strong><p>After sending, the contract status badge on the detail page changes from <strong>Draft</strong> (gray) to <strong>Sent</strong> (blue). The Send for Signature button is replaced by a <strong>Resend</strong> option and a <strong>Copy Signature Link</strong> button.</p></div><h2>What the Customer Receives</h2><p>Your customer receives an email with:</p><ul><li>Subject line: <em>[Your Company Name] &mdash; Please Sign Your Service Contract</em></li><li>A brief message explaining they have a contract to review and sign</li><li>A prominent <strong>Review &amp; Sign Contract</strong> button linking to the signing page</li><li>The contract reference number and your company's contact details</li></ul><div class="tip-box"><strong>Signature Link:</strong> The signing link is unique to each contract and does not expire. If a customer says they deleted the email, use the <strong>Copy Signature Link</strong> button on the contract detail page to get the URL and share it with them directly.</div><h2>Resending a Contract</h2><p>If a customer hasn't signed after a few days, you can send a reminder:</p><ol><li>Open the contract detail page</li><li>Click <strong>Resend</strong></li><li>A new email is sent to the customer with the same signing link</li></ol><div class="warning-box"><strong>Important:</strong> You cannot edit a contract after it has been sent (status: Sent). If you discover an error after sending, you must delete the sent contract and create a new one. Notify the customer to disregard the old signing link.</div><h2>Common Mistakes to Avoid</h2><ul><li><strong>Incorrect email on file:</strong> Always verify the customer's email address before sending. The confirmation dialog is your last chance to catch a typo.</li><li><strong>Sending before reviewing:</strong> Contracts sent to customers are locked from editing. Take time to preview the full contract on the detail page before clicking Send.</li><li><strong>Multiple versions:</strong> Avoid creating duplicate contracts for the same customer. If changes are needed after sending, delete the old one and create a fresh contract to prevent customer confusion.</li></ul></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="article-faq"><h2>Frequently Asked Questions</h2><div class="faq-item"><div class="faq-q">What if my customer didn't receive the contract email?</div><div class="faq-a"><p>Ask the customer to check their spam or junk folder. If it's not there, use the Copy Signature Link button on the contract detail page and share the link with them directly via text or another email.</p></div></div><div class="faq-item"><div class="faq-q">Can I send the contract to a different email address than what's on the customer record?</div><div class="faq-a"><p>No — the contract is always sent to the email address on the customer record. Update the customer record first, then send the contract.</p></div></div><div class="faq-item"><div class="faq-q">Does the signature link expire?</div><div class="faq-a"><p>No, the signature link remains active until the customer signs the contract or the contract is deleted. There is no time limit.</p></div></div></div>
+
+    <!-- Related Articles -->
+    <div class="related-articles"><h3>Related Articles</h3><div class="related-list"><a href="how-to-create-a-contract.html">How to Create a Contract</a><a href="sending-contract-for-signature.html">Sending a Contract for Signature</a><a href="how-customers-sign-contracts.html">How Customers Sign Contracts</a><a href="tracking-contract-status.html">Tracking Contract Status</a></div></div>
+
+    <a href="../categories/contracts-signatures.html" class="back-link">← Back to Contracts & E-Signatures</a>
+  </main>
+
+  <!-- Chatbot -->
+  <script src="../chatbot.js"></script>
+
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
