@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YardQuoter Help Center</title>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900,700,400&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./shared.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='40' height='40' rx='11' fill='%2310B981'/%3E%3Cpath d='M8 7L20 20M32 7L20 20M20 20V34' stroke='white' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='31' cy='8' r='3' fill='white' opacity='0.35'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" role="navigation" aria-label="Main navigation">
+    <div class="top-nav__inner">
+      <a href="./index.html" class="top-nav__logo" aria-label="YardQuoter Help Center home">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#10B981"/>
+          <path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/>
+        </svg>
+        <span class="top-nav__logo-text">YardQuoter <span>Help Center</span></span>
+      </a>
+
+      <div class="top-nav__search">
+        <svg class="top-nav__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" class="top-nav__search-input" placeholder="Search articles..." aria-label="Search help articles" id="navSearchInput">
+      </div>
+
+      <div class="top-nav__actions">
+        <a href="https://yardquoter.com" target="_blank" rel="noopener noreferrer" class="top-nav__link">yardquoter.com</a>
+        <a href="https://app.yardquoter.com" target="_blank" rel="noopener noreferrer" class="top-nav__cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Back to App
+        </a>
+        <button class="top-nav__mobile-toggle" aria-label="Toggle menu" id="mobileMenuToggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">How can we help you?</h1>
+      <p class="hero__subtitle">Search our knowledge base or browse categories below to find the answers you need.</p>
+      <div class="hero__search">
+        <svg class="hero__search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" class="hero__search-input" placeholder="Search for articles, guides, and more..." aria-label="Search articles" id="heroSearchInput" autocomplete="off">
+        <div class="hero__search-results" id="heroSearchResults" role="listbox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Grid -->
+  <section class="section fade-in">
+    <div class="section__header">
+      <h2 class="section__title">Browse by Category</h2>
+    </div>
+    <div class="category-grid" id="categoryGrid">
+      <!-- Getting Started -->
+      <a href="./categories/getting-started.html" class="category-card">
+        <div class="category-card__icon category-card__icon--emerald">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        </div>
+        <h3 class="category-card__title">Getting Started</h3>
+        <span class="category-card__meta">6 articles</span>
+        <p class="category-card__desc">Set up your account, onboard your company, and learn the basics.</p>
+      </a>
+
+      <!-- Team Management -->
+      <a href="./categories/team-management.html" class="category-card">
+        <div class="category-card__icon category-card__icon--indigo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="category-card__title">Team Management</h3>
+        <span class="category-card__meta">8 articles</span>
+        <p class="category-card__desc">Add employees, create crews, assign roles, and manage attendance.</p>
+      </a>
+
+      <!-- Customer Management -->
+      <a href="./categories/customer-management.html" class="category-card">
+        <div class="category-card__icon category-card__icon--amber">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="category-card__title">Customer Management</h3>
+        <span class="category-card__meta">6 articles</span>
+        <p class="category-card__desc">Add, import, and organize your customer database and property details.</p>
+      </a>
+
+      <!-- Quoting & Measurement -->
+      <a href="./categories/quoting-measurement.html" class="category-card">
+        <div class="category-card__icon category-card__icon--rose">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+        </div>
+        <h3 class="category-card__title">Quoting & Measurement</h3>
+        <span class="category-card__meta">10 articles</span>
+        <p class="category-card__desc">Create accurate quotes with GPS auto-locate and satellite measurement.</p>
+      </a>
+
+      <!-- Contracts & E-Signatures -->
+      <a href="./categories/contracts-signatures.html" class="category-card">
+        <div class="category-card__icon category-card__icon--violet">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+        </div>
+        <h3 class="category-card__title">Contracts & E-Signatures</h3>
+        <span class="category-card__meta">5 articles</span>
+        <p class="category-card__desc">Create, send, and track contracts with electronic signatures.</p>
+      </a>
+
+      <!-- Billing & Payments -->
+      <a href="./categories/billing-payments.html" class="category-card">
+        <div class="category-card__icon category-card__icon--sky">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3 class="category-card__title">Billing & Payments</h3>
+        <span class="category-card__meta">6 articles</span>
+        <p class="category-card__desc">Create invoices, record payments, send receipts, and track balances.</p>
+      </a>
+
+      <!-- Route Planning -->
+      <a href="./categories/route-planning.html" class="category-card">
+        <div class="category-card__icon category-card__icon--teal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="category-card__title">Route Planning</h3>
+        <span class="category-card__meta">6 articles</span>
+        <p class="category-card__desc">Create optimized routes, assign stops, and dispatch crews.</p>
+      </a>
+
+      <!-- Lead Generation & Marketing -->
+      <a href="./categories/lead-generation-marketing.html" class="category-card">
+        <div class="category-card__icon category-card__icon--orange">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        </div>
+        <h3 class="category-card__title">Lead Generation & Marketing</h3>
+        <span class="category-card__meta">7 articles</span>
+        <p class="category-card__desc">Track leads, manage your pipeline, and run direct mail campaigns.</p>
+      </a>
+
+      <!-- Field Operations -->
+      <a href="./categories/field-operations.html" class="category-card">
+        <div class="category-card__icon category-card__icon--cyan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14l2 2 4-4"/></svg>
+        </div>
+        <h3 class="category-card__title">Field Operations</h3>
+        <span class="category-card__meta">5 articles</span>
+        <p class="category-card__desc">Submit field reports, track time, GPS tracking, and daily roll calls.</p>
+      </a>
+
+      <!-- Service Packages -->
+      <a href="./categories/service-packages.html" class="category-card">
+        <div class="category-card__icon category-card__icon--lime">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <h3 class="category-card__title">Service Packages</h3>
+        <span class="category-card__meta">3 articles</span>
+        <p class="category-card__desc">Create reusable service packages with industry-specific pricing.</p>
+      </a>
+
+      <!-- Platform Admin -->
+      <a href="./categories/platform-admin.html" class="category-card">
+        <div class="category-card__icon category-card__icon--slate">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3 class="category-card__title">Platform Admin</h3>
+        <span class="category-card__meta">4 articles</span>
+        <p class="category-card__desc">Manage all companies, users, approvals, and platform analytics.</p>
+      </a>
+
+      <!-- Account & Settings -->
+      <a href="./categories/account-settings.html" class="category-card">
+        <div class="category-card__icon category-card__icon--fuchsia">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3 class="category-card__title">Account & Settings</h3>
+        <span class="category-card__meta">5 articles</span>
+        <p class="category-card__desc">Manage your profile, password, company settings, and notifications.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Popular Articles -->
+  <section class="section fade-in">
+    <div class="section__header">
+      <h2 class="section__title">Popular Articles</h2>
+      <a href="./search.html" class="section__link">View all →</a>
+    </div>
+    <div class="popular-articles" role="list">
+      <a href="./categories/getting-started.html#creating-your-account" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">Creating Your Account</div>
+          <div class="popular-article__category">Getting Started</div>
+        </div>
+      </a>
+      <a href="./categories/quoting-measurement.html#how-the-quote-builder-works" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">How the Quote Builder Works</div>
+          <div class="popular-article__category">Quoting & Measurement</div>
+        </div>
+      </a>
+      <a href="./categories/team-management.html#how-to-create-a-crew" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">How to Create a Crew</div>
+          <div class="popular-article__category">Team Management</div>
+        </div>
+      </a>
+      <a href="./categories/quoting-measurement.html#measuring-yard-square-footage" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">Measuring Yard Square Footage</div>
+          <div class="popular-article__category">Quoting & Measurement</div>
+        </div>
+      </a>
+      <a href="./categories/contracts-signatures.html#sending-contract-for-signature" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">Sending a Contract for Signature</div>
+          <div class="popular-article__category">Contracts & E-Signatures</div>
+        </div>
+      </a>
+      <a href="./categories/route-planning.html#optimizing-route-order" class="popular-article" role="listitem">
+        <div class="popular-article__icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="popular-article__text">
+          <div class="popular-article__title">Optimizing Route Order</div>
+          <div class="popular-article__category">Route Planning</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <div class="footer__brand-logo">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#10B981"/>
+            <path d="M8 7L20 20M32 7L20 20M20 20V34" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="31" cy="8" r="3" fill="white" opacity="0.35"/>
+          </svg>
+          <span>YardQuoter</span>
+        </div>
+        <p class="footer__brand-text">The all-in-one platform for field service businesses. Quote, manage, and grow — from one dashboard.</p>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Product</h4>
+        <ul class="footer__links">
+          <li><a href="https://yardquoter.com" target="_blank" rel="noopener noreferrer">Website</a></li>
+          <li><a href="https://app.yardquoter.com" target="_blank" rel="noopener noreferrer">Launch App</a></li>
+          <li><a href="./index.html">Help Center</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Categories</h4>
+        <ul class="footer__links">
+          <li><a href="./categories/getting-started.html">Getting Started</a></li>
+          <li><a href="./categories/quoting-measurement.html">Quoting</a></li>
+          <li><a href="./categories/billing-payments.html">Billing</a></li>
+          <li><a href="./categories/team-management.html">Team</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="footer__col-title">Support</h4>
+        <ul class="footer__links">
+          <li><a href="./search.html">Search</a></li>
+          <li><a href="mailto:support@yardquoter.com">Email Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 YardQuoter. All rights reserved.</span>
+      <span>Built with care for field service pros.</span>
+    </div>
+  </footer>
+
+  <!-- Chatbot Widget -->
+  <button class="chatbot-fab" id="chatbotFab" aria-label="Open chat assistant">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
+
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div class="chatbot-header">
+      <div class="chatbot-header__info">
+        <div class="chatbot-header__avatar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <div class="chatbot-header__name">YardQuoter Assistant</div>
+          <div class="chatbot-header__status">Always here to help</div>
+        </div>
+      </div>
+      <button class="chatbot-header__close" id="chatbotClose" aria-label="Close chat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" class="chatbot-input__field" id="chatbotInput" placeholder="Ask a question..." aria-label="Type your question">
+      <button class="chatbot-input__send" id="chatbotSend" aria-label="Send message">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="./chatbot.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

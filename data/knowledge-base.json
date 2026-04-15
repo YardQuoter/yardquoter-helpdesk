@@ -1,0 +1,748 @@
+{
+  "categories": [
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "description": "Everything you need to set up your YardQuoter account and start using the platform.",
+      "icon": "rocket",
+      "articles": [
+        {
+          "id": "creating-your-account",
+          "title": "Creating Your Account",
+          "category": "getting-started",
+          "excerpt": "Learn how to sign up for YardQuoter and create your new account in just a few minutes.",
+          "content": "Article content coming soon.",
+          "tags": ["account", "signup", "register", "create", "new"]
+        },
+        {
+          "id": "company-onboarding-walkthrough",
+          "title": "Company Onboarding Walkthrough",
+          "category": "getting-started",
+          "excerpt": "A step-by-step guide to setting up your company profile, adding team members, and configuring your first services.",
+          "content": "Article content coming soon.",
+          "tags": ["onboarding", "setup", "company", "walkthrough", "first time"]
+        },
+        {
+          "id": "understanding-your-dashboard",
+          "title": "Understanding Your Dashboard",
+          "category": "getting-started",
+          "excerpt": "Get familiar with the dashboard layout, KPIs, and quick-access features available at a glance.",
+          "content": "Article content coming soon.",
+          "tags": ["dashboard", "overview", "KPI", "stats", "home"]
+        },
+        {
+          "id": "navigating-the-sidebar-menu",
+          "title": "Navigating the Sidebar Menu",
+          "category": "getting-started",
+          "excerpt": "Learn how to use the sidebar navigation to quickly access all features of YardQuoter.",
+          "content": "Article content coming soon.",
+          "tags": ["sidebar", "navigation", "menu", "layout"]
+        },
+        {
+          "id": "setting-up-your-company-profile",
+          "title": "Setting Up Your Company Profile",
+          "category": "getting-started",
+          "excerpt": "Configure your company name, logo, industry, and contact information for professional branding.",
+          "content": "Article content coming soon.",
+          "tags": ["company", "profile", "setup", "branding", "logo"]
+        },
+        {
+          "id": "understanding-user-roles-permissions",
+          "title": "Understanding User Roles & Permissions",
+          "category": "getting-started",
+          "excerpt": "Learn about the five user roles — Platform Admin, Company Admin, Crew Manager, Sales Rep, and Service Rep — and what each can do.",
+          "content": "Article content coming soon.",
+          "tags": ["roles", "permissions", "admin", "access", "users"]
+        }
+      ],
+      "faq": [
+        {"q": "Is YardQuoter free to try?", "a": "Yes! YardQuoter offers a free trial so you can explore all features before committing to a plan."},
+        {"q": "How long does onboarding take?", "a": "Most companies complete onboarding in under 15 minutes. Our setup wizard guides you through every step."},
+        {"q": "Can I import my existing customer data?", "a": "Absolutely. YardQuoter supports bulk CSV import so you can bring all your existing customers in one go."},
+        {"q": "What industries does YardQuoter support?", "a": "YardQuoter supports Landscaping, Pest Control, Fencing, Sod Installation, Solar Installation, Roofing, Pool Building, and Pool Cleaning."},
+        {"q": "Do I need to install any software?", "a": "No installation required. YardQuoter is a web-based platform that works in any modern browser on desktop or mobile."}
+      ]
+    },
+    {
+      "id": "team-management",
+      "title": "Team Management",
+      "description": "Add employees, create crews, assign roles, and manage your entire workforce from one place.",
+      "icon": "users",
+      "articles": [
+        {
+          "id": "how-to-add-a-new-employee",
+          "title": "How to Add a New Employee",
+          "category": "team-management",
+          "excerpt": "Add team members to your company account so they can access YardQuoter features based on their role.",
+          "content": "Article content coming soon.",
+          "tags": ["employee", "add", "new", "team", "hire"]
+        },
+        {
+          "id": "how-to-invite-team-members",
+          "title": "How to Invite Team Members",
+          "category": "team-management",
+          "excerpt": "Send email invitations to your team so they can create their own accounts and join your company.",
+          "content": "Article content coming soon.",
+          "tags": ["invite", "email", "team", "onboard"]
+        },
+        {
+          "id": "how-to-assign-roles-to-employees",
+          "title": "How to Assign Roles to Employees",
+          "category": "team-management",
+          "excerpt": "Set the right role for each team member to control what they can see and do in the platform.",
+          "content": "Article content coming soon.",
+          "tags": ["roles", "assign", "permissions", "access"]
+        },
+        {
+          "id": "how-to-create-a-crew",
+          "title": "How to Create a Crew",
+          "category": "team-management",
+          "excerpt": "Organize your employees into crews for efficient route planning, scheduling, and field operations.",
+          "content": "Article content coming soon.",
+          "tags": ["crew", "create", "team", "group", "organize"]
+        },
+        {
+          "id": "how-to-add-employee-to-crew",
+          "title": "How to Add an Employee to a Crew",
+          "category": "team-management",
+          "excerpt": "Assign individual employees to specific crews so they appear on routes and field assignments.",
+          "content": "Article content coming soon.",
+          "tags": ["crew", "add", "employee", "assign", "member"]
+        },
+        {
+          "id": "how-to-remove-employee-from-crew",
+          "title": "How to Remove an Employee from a Crew",
+          "category": "team-management",
+          "excerpt": "Remove a team member from a crew when they transfer to another team or leave the company.",
+          "content": "Article content coming soon.",
+          "tags": ["crew", "remove", "employee", "delete"]
+        },
+        {
+          "id": "managing-crew-managers",
+          "title": "Managing Crew Managers",
+          "category": "team-management",
+          "excerpt": "Promote employees to Crew Manager so they can oversee their team's routes, roll calls, and reports.",
+          "content": "Article content coming soon.",
+          "tags": ["crew manager", "promote", "lead", "supervisor"]
+        },
+        {
+          "id": "employee-roll-call-attendance",
+          "title": "Employee Roll Call & Attendance",
+          "category": "team-management",
+          "excerpt": "Use the daily roll call feature to track which crew members are present and ready for work.",
+          "content": "Article content coming soon.",
+          "tags": ["roll call", "attendance", "present", "absent", "daily"]
+        }
+      ],
+      "faq": [
+        {"q": "How many employees can I add?", "a": "There is no hard limit on employees. Your plan determines how many active users you can have at once."},
+        {"q": "Can an employee be on multiple crews?", "a": "Currently, an employee can belong to one crew at a time. You can reassign them as needed."},
+        {"q": "What happens when I remove an employee?", "a": "Removing an employee deactivates their account. Their historical data (reports, time entries) is preserved."},
+        {"q": "Can Crew Managers see other crews?", "a": "No. Crew Managers only see and manage the crews assigned to them, keeping data compartmentalized."},
+        {"q": "How do invitations work?", "a": "When you invite someone, they receive an email with a link to create their account. The invitation expires after 7 days."}
+      ]
+    },
+    {
+      "id": "customer-management",
+      "title": "Customer Management",
+      "description": "Add, import, edit, and organize your customer database with property details and contact info.",
+      "icon": "address-book",
+      "articles": [
+        {
+          "id": "how-to-add-a-new-customer",
+          "title": "How to Add a New Customer",
+          "category": "customer-management",
+          "excerpt": "Create a new customer record with their name, address, contact information, and property details.",
+          "content": "Article content coming soon.",
+          "tags": ["customer", "add", "new", "create", "contact"]
+        },
+        {
+          "id": "how-to-import-customers-bulk",
+          "title": "How to Import Customers in Bulk",
+          "category": "customer-management",
+          "excerpt": "Upload a CSV file to import hundreds of customers at once, saving time on manual data entry.",
+          "content": "Article content coming soon.",
+          "tags": ["import", "bulk", "CSV", "upload", "migrate"]
+        },
+        {
+          "id": "how-to-edit-customer-details",
+          "title": "How to Edit Customer Details",
+          "category": "customer-management",
+          "excerpt": "Update customer contact information, property address, or any other field in their profile.",
+          "content": "Article content coming soon.",
+          "tags": ["edit", "update", "customer", "modify", "change"]
+        },
+        {
+          "id": "how-to-delete-a-customer",
+          "title": "How to Delete a Customer",
+          "category": "customer-management",
+          "excerpt": "Remove a customer record when they are no longer active. Understand what data is retained.",
+          "content": "Article content coming soon.",
+          "tags": ["delete", "remove", "customer", "deactivate"]
+        },
+        {
+          "id": "searching-filtering-customers",
+          "title": "Searching & Filtering Customers",
+          "category": "customer-management",
+          "excerpt": "Use search, filters, and sorting to quickly find any customer in your database.",
+          "content": "Article content coming soon.",
+          "tags": ["search", "filter", "sort", "find", "lookup"]
+        },
+        {
+          "id": "customer-property-details",
+          "title": "Customer Property Details",
+          "category": "customer-management",
+          "excerpt": "View and manage property-specific information like lot size, address, and measurement data.",
+          "content": "Article content coming soon.",
+          "tags": ["property", "address", "lot", "details", "location"]
+        }
+      ],
+      "faq": [
+        {"q": "Can I export my customer list?", "a": "Yes, you can export your full customer database as a CSV file from the Customers page."},
+        {"q": "What format should my CSV be for import?", "a": "Your CSV should include columns for name, email, phone, and address. Download our template from the import screen."},
+        {"q": "Is there a limit on how many customers I can have?", "a": "No limit. You can store as many customer records as your business needs."},
+        {"q": "Can I undo a customer deletion?", "a": "Deleted customers are soft-deleted for 30 days. Contact support to restore a recently deleted record."}
+      ]
+    },
+    {
+      "id": "quoting-measurement",
+      "title": "Quoting & Measurement",
+      "description": "Create accurate quotes using GPS auto-locate, satellite measurement tools, and the 3-step Quote Builder.",
+      "icon": "calculator",
+      "articles": [
+        {
+          "id": "how-to-create-a-new-quote",
+          "title": "How to Create a New Quote",
+          "category": "quoting-measurement",
+          "excerpt": "Start a new quote for a customer using the 3-step Quote Builder: configure, measure, and review.",
+          "content": "Article content coming soon.",
+          "tags": ["quote", "create", "new", "estimate", "bid"]
+        },
+        {
+          "id": "using-gps-auto-locate",
+          "title": "Using GPS Auto-Locate for Properties",
+          "category": "quoting-measurement",
+          "excerpt": "Automatically find a customer's property on the map using GPS coordinates for fast, accurate quoting.",
+          "content": "Article content coming soon.",
+          "tags": ["GPS", "locate", "auto", "property", "map", "address"]
+        },
+        {
+          "id": "measuring-yard-square-footage",
+          "title": "Measuring Yard Square Footage (Satellite View)",
+          "category": "quoting-measurement",
+          "excerpt": "Use satellite imagery to draw and measure your customer's yard area with precision.",
+          "content": "Article content coming soon.",
+          "tags": ["yard", "square footage", "measure", "satellite", "area", "landscaping"]
+        },
+        {
+          "id": "measuring-roof-square-footage",
+          "title": "Measuring Roof Square Footage",
+          "category": "quoting-measurement",
+          "excerpt": "Measure roof area using satellite view for accurate roofing and solar installation quotes.",
+          "content": "Article content coming soon.",
+          "tags": ["roof", "square footage", "measure", "roofing", "solar"]
+        },
+        {
+          "id": "measuring-fence-perimeter",
+          "title": "Measuring Fence Perimeter (Linear Feet)",
+          "category": "quoting-measurement",
+          "excerpt": "Trace the fence line on the satellite map to calculate total linear feet for fencing quotes.",
+          "content": "Article content coming soon.",
+          "tags": ["fence", "perimeter", "linear feet", "measure", "fencing"]
+        },
+        {
+          "id": "measuring-pool-area",
+          "title": "Measuring Pool Area",
+          "category": "quoting-measurement",
+          "excerpt": "Outline a pool on the satellite view to calculate area for pool building or cleaning quotes.",
+          "content": "Article content coming soon.",
+          "tags": ["pool", "area", "measure", "pool building", "pool cleaning"]
+        },
+        {
+          "id": "setting-price-per-sqft-rates",
+          "title": "Setting Price-Per-Sq-Ft Rates",
+          "category": "quoting-measurement",
+          "excerpt": "Configure your service rates so quotes are automatically calculated based on measured area.",
+          "content": "Article content coming soon.",
+          "tags": ["price", "rate", "square foot", "cost", "pricing"]
+        },
+        {
+          "id": "how-the-quote-builder-works",
+          "title": "How the Quote Builder Works (3-Step Process)",
+          "category": "quoting-measurement",
+          "excerpt": "Understand the full quoting workflow: configure services, measure the property, then review and send.",
+          "content": "Article content coming soon.",
+          "tags": ["quote builder", "workflow", "steps", "process"]
+        },
+        {
+          "id": "sending-quotes-to-customers",
+          "title": "Sending Quotes to Customers via Email",
+          "category": "quoting-measurement",
+          "excerpt": "Email professional-looking quotes directly to your customers with one click.",
+          "content": "Article content coming soon.",
+          "tags": ["send", "email", "quote", "deliver", "share"]
+        },
+        {
+          "id": "editing-updating-quotes",
+          "title": "Editing & Updating Quotes",
+          "category": "quoting-measurement",
+          "excerpt": "Make changes to existing quotes — update measurements, pricing, or services before sending.",
+          "content": "Article content coming soon.",
+          "tags": ["edit", "update", "quote", "modify", "change"]
+        }
+      ],
+      "faq": [
+        {"q": "How accurate is the satellite measurement?", "a": "Satellite measurements are typically within 2-5% of actual measurements, which is accurate enough for most quoting purposes."},
+        {"q": "Can I create quotes for multiple services?", "a": "Yes! Each quote can include multiple services with different measurement types and pricing."},
+        {"q": "Do customers need an account to view quotes?", "a": "No. Customers receive a link to view their quote in a browser without needing to sign up."},
+        {"q": "Can I save quote templates?", "a": "You can create service packages with preset pricing that serve as reusable templates for common jobs."},
+        {"q": "How do I handle properties without a clear address?", "a": "Use the GPS auto-locate feature to drop a pin on the exact property location, even without a standard address."},
+        {"q": "Can I add custom line items to a quote?", "a": "Yes, you can add custom line items with descriptions and manual pricing alongside measured services."}
+      ]
+    },
+    {
+      "id": "contracts-signatures",
+      "title": "Contracts & E-Signatures",
+      "description": "Create, send, and track contracts with built-in electronic signature support.",
+      "icon": "file-signature",
+      "articles": [
+        {
+          "id": "how-to-create-a-contract",
+          "title": "How to Create a Contract",
+          "category": "contracts-signatures",
+          "excerpt": "Generate a professional contract from an accepted quote or build one from scratch.",
+          "content": "Article content coming soon.",
+          "tags": ["contract", "create", "new", "agreement"]
+        },
+        {
+          "id": "sending-contract-for-signature",
+          "title": "Sending a Contract for Signature",
+          "category": "contracts-signatures",
+          "excerpt": "Email a contract to your customer with a secure link to review and sign electronically.",
+          "content": "Article content coming soon.",
+          "tags": ["send", "signature", "email", "sign", "esign"]
+        },
+        {
+          "id": "how-customers-sign-contracts",
+          "title": "How Customers Sign Contracts",
+          "category": "contracts-signatures",
+          "excerpt": "Learn what the signing experience looks like from your customer's perspective.",
+          "content": "Article content coming soon.",
+          "tags": ["sign", "customer", "esign", "electronic", "approve"]
+        },
+        {
+          "id": "tracking-contract-status",
+          "title": "Tracking Contract Status",
+          "category": "contracts-signatures",
+          "excerpt": "Monitor which contracts are pending, viewed, signed, or expired from your contracts dashboard.",
+          "content": "Article content coming soon.",
+          "tags": ["track", "status", "pending", "signed", "contract"]
+        },
+        {
+          "id": "editing-contracts",
+          "title": "Editing Contracts",
+          "category": "contracts-signatures",
+          "excerpt": "Make changes to a contract before sending, or void and recreate a signed contract.",
+          "content": "Article content coming soon.",
+          "tags": ["edit", "modify", "contract", "update", "void"]
+        }
+      ],
+      "faq": [
+        {"q": "Are e-signatures legally binding?", "a": "Yes. YardQuoter's e-signatures comply with the ESIGN Act and UETA, making them legally binding in all 50 states."},
+        {"q": "Can I customize the contract template?", "a": "Yes, you can customize the terms, scope of work, and branding on your contracts."},
+        {"q": "What happens after a contract is signed?", "a": "Both you and the customer receive a signed PDF copy via email. The contract status updates to 'Signed' in your dashboard."},
+        {"q": "Can I send a contract to multiple signers?", "a": "Currently, contracts support one signer. For multi-party agreements, contact support for workarounds."}
+      ]
+    },
+    {
+      "id": "billing-payments",
+      "title": "Billing & Payments",
+      "description": "Create invoices, record payments, send receipts, and track outstanding balances.",
+      "icon": "credit-card",
+      "articles": [
+        {
+          "id": "how-to-create-an-invoice",
+          "title": "How to Create an Invoice",
+          "category": "billing-payments",
+          "excerpt": "Generate a professional invoice from a quote, contract, or create one manually.",
+          "content": "Article content coming soon.",
+          "tags": ["invoice", "create", "bill", "new"]
+        },
+        {
+          "id": "sending-invoices-to-customers",
+          "title": "Sending Invoices to Customers",
+          "category": "billing-payments",
+          "excerpt": "Email invoices to customers with a detailed breakdown of services and payment instructions.",
+          "content": "Article content coming soon.",
+          "tags": ["send", "invoice", "email", "bill"]
+        },
+        {
+          "id": "recording-a-payment",
+          "title": "Recording a Payment",
+          "category": "billing-payments",
+          "excerpt": "Log payments received from customers to keep your accounts up to date.",
+          "content": "Article content coming soon.",
+          "tags": ["payment", "record", "receive", "log", "paid"]
+        },
+        {
+          "id": "payment-receipt-emails",
+          "title": "Payment Receipt Emails",
+          "category": "billing-payments",
+          "excerpt": "Automatically send payment confirmation receipts to customers when a payment is recorded.",
+          "content": "Article content coming soon.",
+          "tags": ["receipt", "email", "confirmation", "payment"]
+        },
+        {
+          "id": "tracking-outstanding-invoices",
+          "title": "Tracking Outstanding Invoices",
+          "category": "billing-payments",
+          "excerpt": "View all unpaid invoices, filter by due date, and follow up on overdue payments.",
+          "content": "Article content coming soon.",
+          "tags": ["outstanding", "unpaid", "overdue", "track", "balance"]
+        },
+        {
+          "id": "understanding-payment-methods",
+          "title": "Understanding Payment Methods",
+          "category": "billing-payments",
+          "excerpt": "Learn about the payment methods available: cash, check, credit card, and bank transfer.",
+          "content": "Article content coming soon.",
+          "tags": ["payment method", "cash", "check", "credit card", "bank"]
+        }
+      ],
+      "faq": [
+        {"q": "Does YardQuoter process credit card payments?", "a": "YardQuoter lets you record payments of all types. For online credit card processing, we integrate with popular payment gateways."},
+        {"q": "Can I set up recurring invoices?", "a": "Recurring invoices are on our roadmap. For now, you can duplicate a previous invoice to save time."},
+        {"q": "How do I handle partial payments?", "a": "Record partial payments and the system will track the remaining balance automatically."},
+        {"q": "Can I customize my invoice branding?", "a": "Yes! Add your company logo, colors, and custom terms to create professional-looking invoices."},
+        {"q": "How do I send payment reminders?", "a": "From the invoice detail page, click 'Send Reminder' to email the customer about their outstanding balance."}
+      ]
+    },
+    {
+      "id": "route-planning",
+      "title": "Route Planning",
+      "description": "Create optimized routes, assign stops, and dispatch crews efficiently across service areas.",
+      "icon": "map-pin",
+      "articles": [
+        {
+          "id": "how-to-create-a-route",
+          "title": "How to Create a Route",
+          "category": "route-planning",
+          "excerpt": "Build a daily or weekly route by selecting customer stops and assigning a crew.",
+          "content": "Article content coming soon.",
+          "tags": ["route", "create", "new", "plan"]
+        },
+        {
+          "id": "how-to-add-stops-to-route",
+          "title": "How to Add Stops to a Route",
+          "category": "route-planning",
+          "excerpt": "Add customer locations as stops on your route for crews to follow throughout the day.",
+          "content": "Article content coming soon.",
+          "tags": ["stops", "add", "route", "location", "customer"]
+        },
+        {
+          "id": "optimizing-route-order",
+          "title": "Optimizing Route Order",
+          "category": "route-planning",
+          "excerpt": "Let YardQuoter automatically reorder stops to minimize drive time and maximize efficiency.",
+          "content": "Article content coming soon.",
+          "tags": ["optimize", "order", "efficient", "minimize", "drive time"]
+        },
+        {
+          "id": "assigning-routes-to-crews",
+          "title": "Assigning Routes to Crews",
+          "category": "route-planning",
+          "excerpt": "Assign completed routes to specific crews so they know where to go each day.",
+          "content": "Article content coming soon.",
+          "tags": ["assign", "crew", "route", "dispatch"]
+        },
+        {
+          "id": "editing-deleting-routes",
+          "title": "Editing & Deleting Routes",
+          "category": "route-planning",
+          "excerpt": "Modify or remove routes as your schedule changes throughout the week.",
+          "content": "Article content coming soon.",
+          "tags": ["edit", "delete", "route", "modify", "change"]
+        },
+        {
+          "id": "route-stops-management",
+          "title": "Route Stops Management",
+          "category": "route-planning",
+          "excerpt": "Reorder, skip, or mark stops as complete as your crew progresses through their route.",
+          "content": "Article content coming soon.",
+          "tags": ["stops", "manage", "reorder", "skip", "complete"]
+        }
+      ],
+      "faq": [
+        {"q": "Does route optimization use real traffic data?", "a": "Route optimization calculates the shortest path between stops using map data. Real-time traffic is on our roadmap."},
+        {"q": "Can I create recurring routes?", "a": "Yes, you can duplicate routes and assign them to specific days for recurring service schedules."},
+        {"q": "How many stops can a route have?", "a": "There's no hard limit, but we recommend keeping routes under 25 stops for practical daily scheduling."},
+        {"q": "Can crews see their routes on mobile?", "a": "Yes! Crew members can view their assigned routes and navigate to each stop from their mobile device."}
+      ]
+    },
+    {
+      "id": "lead-generation-marketing",
+      "title": "Lead Generation & Marketing",
+      "description": "Track leads, manage your sales pipeline, design direct mail campaigns, and grow your customer base.",
+      "icon": "megaphone",
+      "articles": [
+        {
+          "id": "understanding-the-lead-pipeline",
+          "title": "Understanding the Lead Pipeline",
+          "category": "lead-generation-marketing",
+          "excerpt": "Learn how YardQuoter's lead pipeline helps you track prospects from first contact to conversion.",
+          "content": "Article content coming soon.",
+          "tags": ["lead", "pipeline", "sales", "funnel", "prospect"]
+        },
+        {
+          "id": "how-to-add-track-leads",
+          "title": "How to Add & Track Leads",
+          "category": "lead-generation-marketing",
+          "excerpt": "Add new leads manually or capture them from marketing campaigns, then track their progress.",
+          "content": "Article content coming soon.",
+          "tags": ["lead", "add", "track", "new", "capture"]
+        },
+        {
+          "id": "converting-leads-to-customers",
+          "title": "Converting Leads to Customers",
+          "category": "lead-generation-marketing",
+          "excerpt": "When a lead is ready, convert them to a full customer record with one click.",
+          "content": "Article content coming soon.",
+          "tags": ["convert", "lead", "customer", "win", "close"]
+        },
+        {
+          "id": "designing-mailer-cards",
+          "title": "Designing Mailer Cards",
+          "category": "lead-generation-marketing",
+          "excerpt": "Create eye-catching direct mail postcards with your branding, offers, and QR codes.",
+          "content": "Article content coming soon.",
+          "tags": ["mailer", "card", "design", "postcard", "direct mail"]
+        },
+        {
+          "id": "creating-a-mailer-campaign",
+          "title": "Creating a Mailer Campaign",
+          "category": "lead-generation-marketing",
+          "excerpt": "Set up a direct mail campaign targeting specific neighborhoods or customer segments.",
+          "content": "Article content coming soon.",
+          "tags": ["campaign", "mailer", "mail", "marketing", "send"]
+        },
+        {
+          "id": "tracking-outreach-response-rates",
+          "title": "Tracking Outreach & Response Rates",
+          "category": "lead-generation-marketing",
+          "excerpt": "Monitor how your marketing campaigns perform with response tracking and analytics.",
+          "content": "Article content coming soon.",
+          "tags": ["track", "response", "analytics", "campaign", "ROI"]
+        },
+        {
+          "id": "using-qr-codes-direct-mail",
+          "title": "Using QR Codes on Direct Mail",
+          "category": "lead-generation-marketing",
+          "excerpt": "Add QR codes to your mailer cards so recipients can instantly request a quote on their phone.",
+          "content": "Article content coming soon.",
+          "tags": ["QR code", "mailer", "scan", "mobile", "link"]
+        }
+      ],
+      "faq": [
+        {"q": "How do leads differ from customers?", "a": "Leads are potential customers you're tracking in your sales pipeline. Once they sign up or accept a quote, you convert them to full customers."},
+        {"q": "Can I import leads from other sources?", "a": "Yes, you can import leads via CSV, just like customers."},
+        {"q": "How much do mailer campaigns cost?", "a": "Mailer pricing depends on quantity and design. Check the Campaigns page for current per-piece pricing."},
+        {"q": "Do QR codes track who scanned them?", "a": "Yes! Each QR code is unique and tracks scans so you can see which mailers generate the most interest."},
+        {"q": "Can I A/B test mailer designs?", "a": "You can create multiple mailer designs and send them to different segments to compare performance."}
+      ]
+    },
+    {
+      "id": "field-operations",
+      "title": "Field Operations",
+      "description": "Submit field reports, track time entries, manage GPS tracking, and run daily roll calls.",
+      "icon": "clipboard",
+      "articles": [
+        {
+          "id": "submitting-a-field-report",
+          "title": "Submitting a Field Report",
+          "category": "field-operations",
+          "excerpt": "Crew members can submit field reports with notes, photos, and job completion status from the field.",
+          "content": "Article content coming soon.",
+          "tags": ["field report", "submit", "report", "job", "complete"]
+        },
+        {
+          "id": "viewing-field-reports",
+          "title": "Viewing Field Reports",
+          "category": "field-operations",
+          "excerpt": "Managers and admins can review all submitted field reports, filter by crew, date, or status.",
+          "content": "Article content coming soon.",
+          "tags": ["view", "field report", "review", "manager"]
+        },
+        {
+          "id": "time-entry-clock-in-out",
+          "title": "Time Entry & Clock In/Out",
+          "category": "field-operations",
+          "excerpt": "Track employee work hours with simple clock-in and clock-out functionality.",
+          "content": "Article content coming soon.",
+          "tags": ["time", "clock", "hours", "entry", "timesheet"]
+        },
+        {
+          "id": "gps-tracking-for-crews",
+          "title": "GPS Tracking for Crews",
+          "category": "field-operations",
+          "excerpt": "Monitor crew locations in real time to ensure they're on schedule and at the right job sites.",
+          "content": "Article content coming soon.",
+          "tags": ["GPS", "tracking", "location", "real time", "crew"]
+        },
+        {
+          "id": "daily-roll-call",
+          "title": "Daily Roll Call",
+          "category": "field-operations",
+          "excerpt": "Run a quick roll call each morning to confirm which crew members are present and ready to work.",
+          "content": "Article content coming soon.",
+          "tags": ["roll call", "attendance", "daily", "check in", "present"]
+        }
+      ],
+      "faq": [
+        {"q": "Can crew members submit reports from their phone?", "a": "Yes! Field reports can be submitted from any mobile device with a browser — no app download needed."},
+        {"q": "Do field reports support photo attachments?", "a": "Yes, crew members can attach before/after photos directly to their field reports."},
+        {"q": "How does GPS tracking work?", "a": "GPS tracking uses the device's location services to show crew positions on the map in real time."},
+        {"q": "Can I export time entries for payroll?", "a": "Yes, time entries can be exported as a CSV file compatible with most payroll systems."},
+        {"q": "Is GPS tracking always on?", "a": "GPS tracking is only active during work hours when the employee is clocked in."}
+      ]
+    },
+    {
+      "id": "service-packages",
+      "title": "Service Packages",
+      "description": "Create reusable service packages with preset pricing by industry to speed up quoting.",
+      "icon": "package",
+      "articles": [
+        {
+          "id": "creating-service-packages",
+          "title": "Creating Service Packages",
+          "category": "service-packages",
+          "excerpt": "Build reusable service packages that bundle common services together for faster quoting.",
+          "content": "Article content coming soon.",
+          "tags": ["service", "package", "create", "bundle", "template"]
+        },
+        {
+          "id": "setting-package-pricing-by-industry",
+          "title": "Setting Package Pricing by Industry",
+          "category": "service-packages",
+          "excerpt": "Configure different pricing tiers for each industry — landscaping rates differ from roofing rates.",
+          "content": "Article content coming soon.",
+          "tags": ["pricing", "industry", "rate", "tier", "configure"]
+        },
+        {
+          "id": "assigning-packages-to-quotes",
+          "title": "Assigning Packages to Quotes",
+          "category": "service-packages",
+          "excerpt": "Apply a service package to a quote to instantly populate services and pricing.",
+          "content": "Article content coming soon.",
+          "tags": ["assign", "package", "quote", "apply", "select"]
+        }
+      ],
+      "faq": [
+        {"q": "Can I have different packages for different industries?", "a": "Absolutely. Create industry-specific packages with tailored services and pricing for each vertical."},
+        {"q": "Can I edit a package after creating it?", "a": "Yes, you can update package details, pricing, and included services at any time."},
+        {"q": "Do changes to a package affect existing quotes?", "a": "No. Once a package is applied to a quote, changes to the package template won't affect previously created quotes."},
+        {"q": "How many packages can I create?", "a": "There's no limit. Create as many service packages as you need for different service types and industries."}
+      ]
+    },
+    {
+      "id": "platform-admin",
+      "title": "Platform Admin",
+      "description": "Platform-level administration: manage all companies, users, approvals, and system analytics.",
+      "icon": "shield",
+      "articles": [
+        {
+          "id": "managing-all-companies",
+          "title": "Managing All Companies",
+          "category": "platform-admin",
+          "excerpt": "View, search, and manage every company registered on the YardQuoter platform.",
+          "content": "Article content coming soon.",
+          "tags": ["companies", "manage", "admin", "platform", "all"]
+        },
+        {
+          "id": "approving-suspending-companies",
+          "title": "Approving/Suspending Companies",
+          "category": "platform-admin",
+          "excerpt": "Approve new company registrations or suspend companies that violate platform policies.",
+          "content": "Article content coming soon.",
+          "tags": ["approve", "suspend", "company", "moderation", "review"]
+        },
+        {
+          "id": "managing-all-platform-users",
+          "title": "Managing All Platform Users",
+          "category": "platform-admin",
+          "excerpt": "View and manage every user across all companies on the platform.",
+          "content": "Article content coming soon.",
+          "tags": ["users", "manage", "platform", "admin", "all"]
+        },
+        {
+          "id": "admin-dashboard-analytics",
+          "title": "Admin Dashboard & Analytics",
+          "category": "platform-admin",
+          "excerpt": "Access platform-wide analytics including user growth, company metrics, and system health.",
+          "content": "Article content coming soon.",
+          "tags": ["dashboard", "analytics", "stats", "admin", "metrics"]
+        }
+      ],
+      "faq": [
+        {"q": "Who has Platform Admin access?", "a": "Platform Admin is the highest role, reserved for YardQuoter staff who manage the entire platform."},
+        {"q": "Can Platform Admins access company data?", "a": "Platform Admins can view company information for support purposes but follow strict data access policies."},
+        {"q": "How do I become a Platform Admin?", "a": "Platform Admin roles are assigned internally by YardQuoter. Company users cannot request this role."},
+        {"q": "Can I see analytics for all companies?", "a": "Yes, the Admin Dashboard shows aggregate analytics across all companies on the platform."}
+      ]
+    },
+    {
+      "id": "account-settings",
+      "title": "Account & Settings",
+      "description": "Manage your personal profile, company settings, passwords, notifications, and sessions.",
+      "icon": "settings",
+      "articles": [
+        {
+          "id": "changing-your-password",
+          "title": "Changing Your Password",
+          "category": "account-settings",
+          "excerpt": "Update your account password to keep your YardQuoter account secure.",
+          "content": "Article content coming soon.",
+          "tags": ["password", "change", "security", "update"]
+        },
+        {
+          "id": "updating-your-profile",
+          "title": "Updating Your Profile",
+          "category": "account-settings",
+          "excerpt": "Edit your name, email, phone number, and profile picture in your account settings.",
+          "content": "Article content coming soon.",
+          "tags": ["profile", "update", "edit", "name", "email"]
+        },
+        {
+          "id": "company-settings-locations",
+          "title": "Company Settings & Locations",
+          "category": "account-settings",
+          "excerpt": "Configure your company details, service areas, and office locations.",
+          "content": "Article content coming soon.",
+          "tags": ["company", "settings", "location", "office", "service area"]
+        },
+        {
+          "id": "email-notifications",
+          "title": "Email Notifications",
+          "category": "account-settings",
+          "excerpt": "Control which email notifications you receive — quotes, contracts, payments, and team updates.",
+          "content": "Article content coming soon.",
+          "tags": ["email", "notifications", "alerts", "settings", "preferences"]
+        },
+        {
+          "id": "logging-out-sessions",
+          "title": "Logging Out & Sessions",
+          "category": "account-settings",
+          "excerpt": "Sign out of your account or manage active sessions across multiple devices.",
+          "content": "Article content coming soon.",
+          "tags": ["logout", "sign out", "session", "device", "security"]
+        }
+      ],
+      "faq": [
+        {"q": "How do I reset a forgotten password?", "a": "Click 'Forgot Password' on the login page, enter your email, and follow the reset link sent to your inbox."},
+        {"q": "Can I change my email address?", "a": "Yes, go to Account Settings > Profile and update your email. You'll need to verify the new address."},
+        {"q": "How do I turn off email notifications?", "a": "Go to Account Settings > Notifications and toggle off the notification types you don't want to receive."},
+        {"q": "Can I have multiple locations for my company?", "a": "Yes, you can add multiple office locations and service areas under Company Settings."},
+        {"q": "How do I delete my account?", "a": "Contact support to request account deletion. Company Admins can deactivate employee accounts directly."}
+      ]
+    }
+  ]
+}
